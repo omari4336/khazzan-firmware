@@ -1,0 +1,9 @@
+{
+  "ssid": "",
+  "wifi_password": "",
+  "backend_base_url": "",
+  "device_uid": "",
+  "device_token": "",
+  "allow_http_lan": false,
+  "sample_interval_ms": 300000
+}

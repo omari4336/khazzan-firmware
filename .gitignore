@@ -15,3 +15,15 @@ diagnostics/calibration_validation_summary_*/
 diagnostics/post_solder_test/security_verification/
 docs/production_consolidation_*/
 docs/calibration_integration_*/
+
+# Operator secrets and local deployment settings
+khazzan_network.json
+khazzan_ca.pem
+*.local.json
+secrets/
+private/
+.venv/
+venv/
+node_modules/
+*.db
+*.sqlite*
