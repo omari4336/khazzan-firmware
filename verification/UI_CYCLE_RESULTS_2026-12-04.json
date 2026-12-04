@@ -1,0 +1,289 @@
+{
+  "date": "2026-12-04",
+  "scope": "Frontend layout/navigation review against isolated synthetic PostgreSQL0004 runtime; no backend, database or firmware changes",
+  "typescript": "PASS",
+  "production_build": "PASS",
+  "offline_assertions": {
+    "readiness": 31,
+    "render": 8,
+    "tank": 16,
+    "tank_integration": 8,
+    "failed": 0
+  },
+  "browser": {
+    "admin_before_fix": [
+      {
+        "page": "نظرة عامة",
+        "viewport": "1440x900",
+        "lang": "ar",
+        "cardOverflow": 0,
+        "mainOutside": [],
+        "pageOverflow": false,
+        "url": "/"
+      },
+      {
+        "page": "الخزانات والأجهزة",
+        "viewport": "1440x900",
+        "lang": "ar",
+        "cardOverflow": 0,
+        "mainOutside": [],
+        "pageOverflow": false,
+        "url": "/devices"
+      },
+      {
+        "page": "التنبيهات",
+        "viewport": "1440x900",
+        "lang": "ar",
+        "cardOverflow": 0,
+        "mainOutside": [],
+        "pageOverflow": false,
+        "url": "/alerts"
+      },
+      {
+        "page": "الإعدادات",
+        "viewport": "1440x900",
+        "lang": "ar",
+        "cardOverflow": 0,
+        "mainOutside": [],
+        "pageOverflow": false,
+        "url": "/settings"
+      },
+      {
+        "page": "تفعيل جهاز",
+        "viewport": "1440x900",
+        "lang": "ar",
+        "cardOverflow": 0,
+        "mainOutside": [],
+        "pageOverflow": false,
+        "url": "/activate"
+      },
+      {
+        "page": "إدارة الأجهزة",
+        "viewport": "1440x900",
+        "lang": "ar",
+        "cardOverflow": 0,
+        "mainOutside": [],
+        "pageOverflow": false,
+        "url": "/admin/devices"
+      },
+      {
+        "page": "الإعداد الفني",
+        "viewport": "1440x900",
+        "lang": "ar",
+        "cardOverflow": 0,
+        "mainOutside": [],
+        "pageOverflow": false,
+        "url": "/setup"
+      },
+      {
+        "page": "البحث والقياسات",
+        "viewport": "1440x900",
+        "lang": "ar",
+        "cardOverflow": 0,
+        "mainOutside": [],
+        "pageOverflow": false,
+        "url": "/research"
+      },
+      {
+        "page": "نظرة عامة",
+        "viewport": "390x844",
+        "lang": "ar",
+        "cardOverflow": 0,
+        "menuClosed": true,
+        "pageOverflow": false,
+        "url": "/"
+      },
+      {
+        "page": "الخزانات والأجهزة",
+        "viewport": "390x844",
+        "lang": "ar",
+        "cardOverflow": 0,
+        "menuClosed": true,
+        "pageOverflow": false,
+        "url": "/devices"
+      },
+      {
+        "page": "سجل القراءات",
+        "viewport": "390x844",
+        "lang": "ar",
+        "cardOverflow": 0,
+        "menuClosed": true,
+        "pageOverflow": false,
+        "url": "/history"
+      },
+      {
+        "page": "التنبيهات",
+        "viewport": "390x844",
+        "lang": "ar",
+        "cardOverflow": 0,
+        "menuClosed": true,
+        "pageOverflow": false,
+        "url": "/alerts"
+      },
+      {
+        "page": "الإعدادات",
+        "viewport": "390x844",
+        "lang": "ar",
+        "cardOverflow": 0,
+        "menuClosed": true,
+        "pageOverflow": false,
+        "url": "/settings"
+      },
+      {
+        "page": "تفعيل جهاز",
+        "viewport": "390x844",
+        "lang": "ar",
+        "cardOverflow": 0,
+        "menuClosed": true,
+        "pageOverflow": false,
+        "url": "/activate"
+      },
+      {
+        "page": "إدارة الأجهزة",
+        "viewport": "390x844",
+        "lang": "ar",
+        "cardOverflow": 0,
+        "menuClosed": true,
+        "pageOverflow": false,
+        "url": "/admin/devices"
+      },
+      {
+        "page": "الإعداد الفني",
+        "viewport": "390x844",
+        "lang": "ar",
+        "cardOverflow": 0,
+        "menuClosed": false,
+        "pageOverflow": false,
+        "url": "/setup"
+      }
+    ],
+    "customer_desktop": [
+      {
+        "headings": [
+          "Your water. In sight.",
+          "SYNTHETIC 0004 Browser Tank",
+          "Device status",
+          "Water level history",
+          "Reading activity",
+          "Server forecast",
+          "Recorded alerts",
+          "Your linked devices"
+        ],
+        "overflow": false,
+        "path": "/"
+      },
+      {
+        "headings": [
+          "Your tanks & devices",
+          "Your linked devices",
+          "Device capability profiles"
+        ],
+        "overflow": false,
+        "path": "/devices"
+      },
+      {
+        "headings": [
+          "Your water, reading by reading",
+          "Water level history",
+          "Reading activity"
+        ],
+        "overflow": false,
+        "path": "/history"
+      },
+      {
+        "headings": [
+          "Alerts"
+        ],
+        "overflow": false,
+        "path": "/alerts"
+      },
+      {
+        "headings": [
+          "Account settings",
+          "Account & language"
+        ],
+        "overflow": false,
+        "path": "/settings"
+      },
+      {
+        "headings": [
+          "Activate your device"
+        ],
+        "overflow": false,
+        "path": "/activate"
+      },
+      {
+        "headings": [
+          "Research",
+          "Link quality",
+          "Model results"
+        ],
+        "overflow": false,
+        "path": "/research"
+      },
+      {
+        "headings": [
+          "Device team access required"
+        ],
+        "overflow": false,
+        "path": "/admin/devices"
+      }
+    ],
+    "customer_mobile": [
+      {
+        "headings": [
+          "Device capability profiles"
+        ],
+        "overflow": false,
+        "path": "/devices"
+      },
+      {
+        "headings": [],
+        "overflow": false,
+        "path": "/history"
+      },
+      {
+        "headings": [
+          "Alerts"
+        ],
+        "overflow": false,
+        "path": "/alerts"
+      },
+      {
+        "headings": [
+          "Account settings",
+          "Account & language"
+        ],
+        "overflow": false,
+        "path": "/settings"
+      },
+      {
+        "headings": [
+          "Activate your device"
+        ],
+        "overflow": false,
+        "path": "/activate"
+      },
+      {
+        "headings": [
+          "Device team access required"
+        ],
+        "overflow": false,
+        "path": "/admin/devices"
+      }
+    ],
+    "targeted_after_fix": [
+      "Auxiliary research navigation closes mobile drawer",
+      "Mobile assistant readable heading and no menu overlap",
+      "English mobile history title begins at x64, menu ends at x54; no horizontal overflow",
+      "Customer sees no Admin/technical setup links; direct Admin URL denied",
+      "Registration inspected EN desktop and AR mobile without creating accounts"
+    ]
+  },
+  "limitations": [
+    "Some mobile snapshots captured loading states; not counted as complete functional flow",
+    "Password visibility control not verified by automation: locator could not resolve",
+    "No new provisioning, activation, ingestion or destructive mutations; previous 43 database and 22 browser/HTTP results remain historical evidence on commit 60d472d",
+    "No public HTTPS or physical ESP32 integration performed"
+  ]
+}

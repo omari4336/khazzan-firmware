@@ -67,3 +67,50 @@ body{background:radial-gradient(ellipse at 3% 100%,#087f9750,transparent 46%),ra
 @media(prefers-reduced-motion:reduce){.tank-water-level,.tank-water-surface{animation:none!important;transition:none!important;will-change:auto}}
 
 @media(max-width:760px){.water-tank-svg .tank-scale{font-size:18px}}
+
+/* Sidebar containment repair: preserve the approved palette and geometry. */
+.sidebar{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#70b9c766 transparent}
+.sidebar>.brand,.sidebar>nav,.sidebar-bottom{flex-shrink:0;min-width:0}
+.sidebar .side-link{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.sidebar .side-link>span{min-width:0}
+.sidebar .side-link:focus-visible,.sidebar button:focus-visible,.sidebar .brand:focus-visible{outline-offset:-3px}
+@media(max-height:850px){.sidebar .brand{padding-bottom:16px}.sidebar .brand-symbol{height:55px}.sidebar .brand-symbol svg{width:50px;height:50px}.sidebar .brand strong{font-size:32px}.sidebar .brand small{font-size:11px}.sidebar nav{gap:4px}.sidebar .side-link{min-height:45px;padding-block:10px}.sidebar-bottom{padding-top:12px}.sidebar .profile{padding-top:12px}}
+@media(max-width:760px){.sidebar{max-height:100dvh}}
+
+/* History containment: plot, legend and note each occupy real layout space. */
+.chart-card{height:auto;min-height:300px;display:flex;flex-direction:column;gap:10px}
+.chart-card .section-title{flex-wrap:wrap;margin-bottom:0;gap:12px}
+.chart-card .section-title>div:first-child{min-width:0;flex:1 1 200px}
+.range-tabs{flex-shrink:0;max-width:100%}
+.history-chart{width:100%;min-width:0;display:flex;flex-direction:column;gap:8px}
+.history-chart-plot{height:clamp(200px,22vh,260px);width:100%;min-width:0;flex:none}
+.history-chart-legend{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;font-size:12px;color:#64748b;line-height:1.5}
+.chart-card .chart-note{margin-top:0;flex-shrink:0;min-width:0;overflow-wrap:anywhere}
+/* Bound long real household/tank names without allowing one selector to cover another. */
+.reference-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 24px;gap:20px;align-items:center;min-height:110px;height:auto;padding-inline-end:64px}
+.reference-heading>div:first-child{min-width:0}
+.reference-heading h1{font-size:clamp(24px,2.1vw,34px);overflow-wrap:anywhere}
+.reference-heading p{overflow-wrap:anywhere}
+.reference-selectors{display:flex;min-width:0;width:100%;gap:12px}
+.reference-selectors>span{flex:1 1 0;min-width:0;max-width:100%;overflow:hidden}
+.reference-selectors .selector-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reference-selectors .selector-control{flex:1.4 1 0}
+.reference-selectors select{flex:1;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reference-heading .refresh-button{position:static;inset:auto;align-self:center;margin:0}
+@media(max-width:1100px){.reference-heading{grid-template-columns:minmax(0,1fr) 24px}.reference-selectors{display:none}}
+@media(max-width:760px){.reference-heading{padding-inline-end:44px;gap:12px}.chart-card{height:auto;min-height:300px}.history-chart-plot{height:220px}.history-chart-legend{justify-content:flex-start;font-size:11px}}
+.lower-grid>.activity-card{height:auto;align-self:stretch}
+@media(max-width:760px){.reference-heading{padding-inline-start:48px}}
+
+/* Cycle review: readable research content, contained metadata and assistant. */
+.research-page>div:first-child>p{color:#abcad9}
+.sidebar-bottom>.side-link.active{color:#fff;opacity:1}
+.main-content,.device-row,.device-row>strong,.detail-list dd{min-width:0}
+.device-row>strong,.device-row>small,.detail-list dd,.card h3{overflow-wrap:anywhere;max-width:100%}
+.chat-panel{color:#183143;z-index:70;max-height:100dvh;overflow:hidden;isolation:isolate}
+.chat-panel h2{color:#183143;font-size:18px;line-height:1.4}
+.chat-panel>div.flex-1{min-height:0}
+body:has(.chat-panel){overflow:hidden}
+@media(max-width:760px){.app-frame:has(.sidebar.is-open) .chat-launcher{visibility:hidden;pointer-events:none}.app-frame:has(.chat-panel)>.mobile-menu{visibility:hidden;pointer-events:none}}
+@media(max-width:639px){.chat-panel{height:100dvh}}
+@media(max-width:760px){.page-heading.reference-heading{padding-inline-start:48px;padding-inline-end:36px}}

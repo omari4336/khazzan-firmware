@@ -76,12 +76,12 @@ export default function ChatPanel() {
     <>
       {!open && (
         <button onClick={() => setOpen(true)}
-          className="fixed bottom-5 end-5 z-30 flex items-center gap-2 rounded-full bg-brand-700 px-5 py-3 font-semibold text-white shadow-lg hover:bg-brand-800">
+          className="chat-launcher fixed bottom-5 end-5 z-30 flex items-center gap-2 rounded-full bg-brand-700 px-5 py-3 font-semibold text-white shadow-lg hover:bg-brand-800">
           💬 {t("chat.open")}
         </button>
       )}
       {open && (
-        <div className="fixed inset-0 z-40 flex flex-col bg-white sm:inset-auto sm:bottom-5 sm:end-5 sm:h-[600px] sm:max-h-[85dvh] sm:w-[400px] sm:rounded-2xl sm:shadow-2xl sm:ring-1 sm:ring-slate-200">
+        <div role="dialog" aria-modal="true" aria-label={t("chat.title")} className="chat-panel fixed inset-0 z-40 flex flex-col bg-white sm:inset-auto sm:bottom-5 sm:end-5 sm:h-[600px] sm:max-h-[85dvh] sm:w-[400px] sm:rounded-2xl sm:shadow-2xl sm:ring-1 sm:ring-slate-200">
           <div className="flex items-center gap-2 border-b border-slate-200 px-4 py-3">
             <span className="text-xl">💧</span>
             <h2 className="me-auto font-semibold">{t("chat.title")}</h2>

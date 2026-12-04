@@ -39,3 +39,7 @@ Registration, Admin provisioning/pending display, measured-geometry binding, pro
 Firmware limitations:2–600cm is an engineering plausibility envelope, not verified Y3.0 range. Calibration only tested flat walls30–100cm; water surfaces,160mm blind zone and solar reliability unverified. Geometry-rejected/API401 rows retain queue progress and may block that file pending resolution. Timestamp dedup prevents inserts but does not compare conflicting duplicate payload equality. Repeated retries use bounded backoff, not a finite total-attempt cap. See [firmware audit](docs/FIRMWARE_PREDEPLOY_AUDIT.md).
 
 Rollback: original local source/evidence and main/team branches preserved; no new flash occurred. Do not automatically downgrade/delete DB records; migration downgrade intentionally fails closed.
+
+## UI cycle follow-up — 4 December 2026
+
+TypeScript/build PASS; 63 existing pure frontend checks PASS. Layout/navigation fixes and documentation index added; backend and firmware unchanged. Prior 43/43 PostgreSQL and 22/22 browser/HTTP evidence belongs to the earlier tested release source, not a new full runtime run. [Scope and limitations](docs/UI_CYCLE_REVIEW_2026-12-04.md).

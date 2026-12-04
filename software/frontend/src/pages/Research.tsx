@@ -5,13 +5,13 @@ import { fmtNum } from "../format";
 import { useLoad } from "../hooks";
 
 export default function Research() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const stats = useLoad(() => api<DeviceStats[]>("/research/devices?days=30"), []);
   const metrics = useLoad(() => api<ModelMetrics>("/research/model-metrics"), []);
   const s = t("research.seconds");
 
   return (
-    <div className="space-y-4">
+    <div className="research-page space-y-4">
       <div>
         <h1 className="text-xl font-bold">{t("research.title")}</h1>
         <p className="text-sm text-slate-600">{t("research.intro")}</p>
@@ -29,6 +29,7 @@ export default function Research() {
                 </tr>
               </thead>
               <tbody>
+                {stats.data?.length===0&&<tr><td colSpan={11} className="px-2 py-5 text-center text-slate-500">{i18n.language==="ar"?"لا توجد بيانات اتصال مسجلة بعد.":"No connection records available yet."}</td></tr>}
                 {stats.data!.map((d) => (
                   <tr key={d.device_id} className="border-b border-slate-100">
                     <td className="px-2 py-2 font-mono" dir="ltr">{d.device_uid}</td>
@@ -41,7 +42,7 @@ export default function Research() {
                     <td className="px-2 py-2 tabular-nums">{fmtNum(d.late_readings)}</td>
                     <td className="px-2 py-2 tabular-nums">{fmtNum(d.delay_median_s)} {s}</td>
                     <td className="px-2 py-2 tabular-nums">{fmtNum(d.delay_p95_s)} {s}</td>
-                    <td className="px-2 py-2 tabular-nums">{fmtNum((d.delay_max_s ?? 0) / 60)} min</td>
+                    <td className="px-2 py-2 tabular-nums">{fmtNum(d.delay_max_s)} {s}</td>
                   </tr>
                 ))}
               </tbody>

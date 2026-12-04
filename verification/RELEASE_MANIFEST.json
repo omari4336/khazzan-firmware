@@ -9,15 +9,15 @@
     },
     {
       "path": "README.md",
-      "size": 8924,
-      "sha256": "df4474d2ec1d1e969656affb8c587a317dd072b56ac09eb6d26590ebdde96f9e",
-      "git_blob_sha": "c6e0f3405569df595b365b9675b5af1f03bca710"
+      "size": 5668,
+      "sha256": "99ddac71bab79ee37cf14c076d4e7c812a1032f5d4915632ec10963fc2e6a3ee",
+      "git_blob_sha": "f8f5aa6008a33c908a963748bdce8d7d56344baa"
     },
     {
       "path": "RELEASE_STATUS.md",
-      "size": 5093,
-      "sha256": "ec3182d0c75ffe86d3d793123d647e4b85c6514c07ab263421bee2bcb4ba0c63",
-      "git_blob_sha": "1632b516324d7d8c6b301c858d2ebb4f06753a8c"
+      "size": 5476,
+      "sha256": "27fe8282cc71b83494edb080fb068862ab3befb49670ef70086324db80b34650",
+      "git_blob_sha": "142923d66dbb7879be372d5e73662f24bceb1d3e"
     },
     {
       "path": "deployment/khaled.geometry.json",
@@ -158,10 +158,22 @@
       "git_blob_sha": "af32a00526fcf84fa539b2f1aa0fad4d5af6c744"
     },
     {
+      "path": "docs/LOCAL_DEVELOPMENT.md",
+      "size": 3546,
+      "sha256": "f5f0e0e03a1137a30d9f6a7fa042602dde038ce6d983118810dfc4658e79d055",
+      "git_blob_sha": "13f83f97aa4636124f29e9e23e5747df38a7a986"
+    },
+    {
       "path": "docs/MEASUREMENT_CONTRACT_V1.md",
       "size": 3165,
       "sha256": "ceaf49a113b4bb550e5b2e7674ffa8e691b7cc6b9c2c82709e3f22e4f7dc3c31",
       "git_blob_sha": "fc26a6e142f3aa2324ff22a73829e240799020ea"
+    },
+    {
+      "path": "docs/README.md",
+      "size": 1236,
+      "sha256": "8b8efaa1b3c13441e8c46ca187c544fa8d87da1c2e568cc9fcd4d7f0868739bd",
+      "git_blob_sha": "f88681a220c3ddfb9ace271d43b84797eed3c8e3"
     },
     {
       "path": "docs/SOURCE_PROVENANCE.md",
@@ -174,6 +186,12 @@
       "size": 3989,
       "sha256": "d41f25a3762d57f47ac99779a083ba3e640f22b443ca4cef080adc3da99e1f32",
       "git_blob_sha": "0a9ac4578d7bae28f0ecc26106e0e96f3b1a4214"
+    },
+    {
+      "path": "docs/UI_CYCLE_REVIEW_2026-12-04.md",
+      "size": 1531,
+      "sha256": "bbbfce66c7b41f52c38d436c0f1c96287ef6834f1468fc6540679d606ba3a812",
+      "git_blob_sha": "563858fe591ffb6fe2c79ca261dc4c375dd59e07"
     },
     {
       "path": "docs/WIRING_V1.md",
@@ -669,9 +687,9 @@
     },
     {
       "path": "software/frontend/src/App.tsx",
-      "size": 7912,
-      "sha256": "65b58c5fc232f325b715f4dcf88af1093152ae265a0286bdb5310e749c0c2842",
-      "git_blob_sha": "0cb8e02be9eb14c9f30dba668ed9e6b0b18aac9f"
+      "size": 8005,
+      "sha256": "2a7e7b1e9c1394497f7f7ba0e24f62a8e9987c7802165bbcde03d8a3a6987fcf",
+      "git_blob_sha": "9a02bbd38f4354bc2ed4aa4d902e6149ab0f3232"
     },
     {
       "path": "software/frontend/src/api.ts",
@@ -687,21 +705,21 @@
     },
     {
       "path": "software/frontend/src/components/ChatPanel.tsx",
-      "size": 6352,
-      "sha256": "de0ec8f3bf642dcfe179f0589b4e960f7167b80098fee0574569a3b7244acc40",
-      "git_blob_sha": "4f46cae9054ce5402fc9f6957770a5ea33af8411"
+      "size": 6438,
+      "sha256": "f23d605be318c1ba3a997dab7dfb9892b1d20f90b32c8c8169956329093cc333",
+      "git_blob_sha": "08c2d8db8af690aefa0c2b8b8f005ee8486feece"
     },
     {
       "path": "software/frontend/src/components/HistoryChart.tsx",
-      "size": 4172,
-      "sha256": "cc9fcea045014a70c8abe3427fc9959e45b02889171b7c420faea64c0f873406",
-      "git_blob_sha": "704801a18128bbd0fbe2346952e9652214a22f9a"
+      "size": 4165,
+      "sha256": "2651ec86ba41d56ff9ba1cf2c740e5c2afcd7ab6ee540ef4ebbbe83981f0b503",
+      "git_blob_sha": "d1d3fc49d9026cfe79e673ca77ae5ade13d1a9ec"
     },
     {
       "path": "software/frontend/src/components/Icon.tsx",
-      "size": 2421,
-      "sha256": "6e10b2d8e7ea60ad49444703199e775e6248421d7a51cf277845ffeeaed3e736",
-      "git_blob_sha": "720fae1e211fad20fb5f7a9552c32219ccdedddb"
+      "size": 2795,
+      "sha256": "35ecaf0f1e347b2ca2ea836ab89ccd4c10dbe56029fa91caf7156a6a8687c47e",
+      "git_blob_sha": "8321373419d95b41f9bf97787d54640bf2eb82d8"
     },
     {
       "path": "software/frontend/src/components/WaterTank.tsx",
@@ -741,9 +759,9 @@
     },
     {
       "path": "software/frontend/src/index.css",
-      "size": 52816,
-      "sha256": "c2461bbfad2b4934dda08a2a7dc9d2935cfd395e6c3a0da9a8f8bfc0581c7812",
-      "git_blob_sha": "0f9d3c1046b83c057832c4a2bf0cd910b23292cd"
+      "size": 56860,
+      "sha256": "ca960d48c78a53c060a07fca85995dd2d0ee6f0f6cea3126348aa4b7288d4d58",
+      "git_blob_sha": "ef0a44beba4ef8a956b65f8785393efa4c5cce65"
     },
     {
       "path": "software/frontend/src/locales/ar.json",
@@ -771,9 +789,9 @@
     },
     {
       "path": "software/frontend/src/pages/Dashboard.tsx",
-      "size": 14341,
-      "sha256": "cdd09e94ca0e98652dabe4b94bfc8381fc94412b0d475df8926ddbe5c3b74fdd",
-      "git_blob_sha": "7811666b9c2dfa0f32da99708994c15dcdef9d7c"
+      "size": 14387,
+      "sha256": "b6198178e74ae4672a85ec886771c1e09a90af96b18b7bf62607c2a51f1df85a",
+      "git_blob_sha": "50906db156f12c7a25b528667d23a2b43dbc6e35"
     },
     {
       "path": "software/frontend/src/pages/DeviceManagement.tsx",
@@ -795,9 +813,9 @@
     },
     {
       "path": "software/frontend/src/pages/Research.tsx",
-      "size": 5163,
-      "sha256": "0a634b83947388ec28628cf32f4119cffdfa5a89c4fc6ea2ad53f3cc2a94fd6e",
-      "git_blob_sha": "8dfa0b185c65c635992cc71c1dcd3dd7d43cf5a5"
+      "size": 5414,
+      "sha256": "29918de17b0bf964ab760eaac09ac55cb09c6640e63e39d03f88d54a2640b280",
+      "git_blob_sha": "7173400282a7b90b8240ff0c4ff41d67d95f40e4"
     },
     {
       "path": "software/frontend/src/pages/Setup.tsx",
@@ -1032,6 +1050,12 @@
       "size": 820,
       "sha256": "4cee995d1704eb5f872dad1bb4090c086087db320eee0fa4273ecb6298f2b8f5",
       "git_blob_sha": "0796c2b948a9f02fb47a46094ee05b5d238326c2"
+    },
+    {
+      "path": "verification/UI_CYCLE_RESULTS_2026-12-04.json",
+      "size": 7248,
+      "sha256": "353dfc792cbb82cae449872395618d98999387b7adb7ebbc0471afbde35bbd53",
+      "git_blob_sha": "5868728124734cea533756926fbd0f7f5cb4b226"
     },
     {
       "path": "verification/UI_FREEZE_VERIFICATION.json",

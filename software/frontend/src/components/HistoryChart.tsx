@@ -20,9 +20,9 @@ export default function HistoryChart({ points, supply, range, capacity }: {
     .filter((s) => s.b > s.a);
 
   return (
-    <div dir="ltr" className="h-64 w-full sm:h-72">
+    <div dir="ltr" className="history-chart">
       {rejected>0 && <p role="alert" className="text-xs text-amber-800">{i18n.language === "ar" ? `${rejected} قيم غير قابلة للرسم؛ لم تُستبدل بتقديرات.` : `${rejected} values could not be plotted; no estimates were substituted.`}</p>}
-      <ResponsiveContainer width="100%" height="100%">
+      <div className="history-chart-plot"><ResponsiveContainer width="100%" height="100%">
         <AreaChart data={data} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
           <defs>
             <linearGradient id="fillGrad" x1="0" y1="0" x2="0" y2="1">
@@ -44,8 +44,8 @@ export default function HistoryChart({ points, supply, range, capacity }: {
           <Area type="linear" dataKey="pct" stroke="#12aec0" strokeWidth={3} fill="url(#fillGrad)"
             isAnimationActive={false} dot={data.length === 1 ? { r: 4 } : false} />
         </AreaChart>
-      </ResponsiveContainer>
-      <div className="mt-1 flex items-center justify-end gap-2 text-xs text-slate-500" dir="auto">
+      </ResponsiveContainer></div>
+      <div className="history-chart-legend" dir="auto">
         <span className="inline-block h-3 w-5 rounded-sm bg-green-500/20 ring-1 ring-green-500/40" />
         {t("dash.supplyPeriod")} · {fmtNum(capacity)} {t("common.litres")} = 100%
       </div>
