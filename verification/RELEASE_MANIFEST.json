@@ -9,15 +9,15 @@
     },
     {
       "path": "README.md",
-      "size": 7859,
-      "sha256": "c014d502a8a75dd10becd788869b3290c5de02e4a9ccbb4d4f23d2fa97ef2f65",
-      "git_blob_sha": "d3fbc99bf116cd312b39a4e06417eec8584873ca"
+      "size": 8924,
+      "sha256": "df4474d2ec1d1e969656affb8c587a317dd072b56ac09eb6d26590ebdde96f9e",
+      "git_blob_sha": "c6e0f3405569df595b365b9675b5af1f03bca710"
     },
     {
       "path": "RELEASE_STATUS.md",
-      "size": 6529,
-      "sha256": "3a4aa971425575a9a5d720e7983196c7fa149337b6aa53c10fa98ffb8eeaa12e",
-      "git_blob_sha": "7b1363029f3125c57b230e9b1e58f0b59e62000b"
+      "size": 5093,
+      "sha256": "ec3182d0c75ffe86d3d793123d647e4b85c6514c07ab263421bee2bcb4ba0c63",
+      "git_blob_sha": "1632b516324d7d8c6b301c858d2ebb4f06753a8c"
     },
     {
       "path": "deployment/khaled.geometry.json",
@@ -135,15 +135,21 @@
     },
     {
       "path": "docs/DEPLOYMENT_READINESS.md",
-      "size": 1906,
-      "sha256": "b6d5b7d89d12a3a76911171484f153dde7461d8cfd032cb7c6154c75dcdbd198",
-      "git_blob_sha": "3e7e19c730b17659bea9dcdd29a18e1b05d98deb"
+      "size": 1874,
+      "sha256": "127079a49531fb7949322e28a1f8f7138b9c111625453e787684a01bca6d66c4",
+      "git_blob_sha": "665c3e2853f4f3e72665a20599dbbaaf5e77cff3"
     },
     {
       "path": "docs/DEVICE_DEPLOYMENT.md",
       "size": 5036,
       "sha256": "bd1a9345893dba40d08b4cbaf05a06d531a6817afed8375d099972129b124d02",
       "git_blob_sha": "bf7bb735be2e7984d5e5040b97398fa140644e6d"
+    },
+    {
+      "path": "docs/FIRMWARE_PREDEPLOY_AUDIT.md",
+      "size": 4745,
+      "sha256": "351df07ba2089b39cc595ed980924134b5e7cbffbb1655b0d014d661b0e35440",
+      "git_blob_sha": "54f0f6397fbbee70c4f2ca5ff9eb8fc964d26b63"
     },
     {
       "path": "docs/HISTORICAL_IMPORT.md",
@@ -162,6 +168,12 @@
       "size": 1612,
       "sha256": "359f7179960d807fc44baf8acf9087fbdbeebe38903aba2eaf1fa54627db76d5",
       "git_blob_sha": "56bcf51efe0b67a05c32630f0b331fbdddac7a76"
+    },
+    {
+      "path": "docs/SUPERVISED_FLASHING.md",
+      "size": 3989,
+      "sha256": "d41f25a3762d57f47ac99779a083ba3e640f22b443ca4cef080adc3da99e1f32",
+      "git_blob_sha": "0a9ac4578d7bae28f0ecc26106e0e96f3b1a4214"
     },
     {
       "path": "docs/WIRING_V1.md",
@@ -932,6 +944,12 @@
       "git_blob_sha": "374d13a646e3749d0cdb052c9e0960f5d7265c54"
     },
     {
+      "path": "verification/BROWSER_0004_RESULTS.json",
+      "size": 2894,
+      "sha256": "062756de7b757e3a785f9b6e05e27ef034625d5a36425f0a0a0685a1d5025774",
+      "git_blob_sha": "b1cda5f6d7d19ee918087d2ab3cb564fb1e1bbfe"
+    },
+    {
       "path": "verification/BROWSER_WORKFLOW_RESULTS.json",
       "size": 865,
       "sha256": "7bf08a9c292d24319ebaa1a148519328faa7c31fbd8a1d158dbd0fcdc9b74414",
@@ -950,6 +968,12 @@
       "git_blob_sha": "246c6201262185cc2645f2bc93469636b9290895"
     },
     {
+      "path": "verification/FIRMWARE_PREDEPLOY_AUDIT.json",
+      "size": 2985,
+      "sha256": "f573d871ae3eac46fa6d05bab07eeae28b3ffb40316f04d4931d33dfb3ae0b7d",
+      "git_blob_sha": "fd15f8093bab474796a054fd01f25a8a0a9e3f55"
+    },
+    {
       "path": "verification/MANAGEMENT_TEST_RESULTS.json",
       "size": 4637,
       "sha256": "a8300f45be44f7f19eec50ab36ff8bd006c1402389d4d2e5ad176862d7c7437e",
@@ -966,6 +990,12 @@
       "size": 1774,
       "sha256": "60a1a2f8fab7b524b73a842a732373effd038e21a8e69760254c7d04a06ff41f",
       "git_blob_sha": "14486d4aec4f8b5609b6d1530553bb48688bd183"
+    },
+    {
+      "path": "verification/POSTGRESQL_0004_RESULTS.json",
+      "size": 4416,
+      "sha256": "53d8b527a247e4c5a6b6d4184db898f5f34ce5fd55da42fafa5ba729b8bf7225",
+      "git_blob_sha": "25cbe4b449b97e326d7a83e62818cb9660a8279e"
     },
     {
       "path": "verification/READINESS_TEST_RESULTS.json",

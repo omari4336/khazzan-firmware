@@ -6,6 +6,6 @@ Backend remains a persistent FastAPI service, not migrated to Vercel Functions. 
 
 For LAN: choose the interface actually shared with ESP32, approve limited API exposure/firewall scope and HTTPS trust. Do not expose PostgreSQL. Current local test API is loopback-only and cannot receive real ESP32 traffic. Current laptop has two private Wi-Fi addresses; reachability/interface remains an operator gate.
 
-Release0004 pending-inventory migration and changed ingestion/latest-query behavior require a new isolated PostgreSQL runtime validation before applying to any existing real-data database. Historical0003 concurrency proof is preserved separately and does not claim0004 execution. Preserve backups and perform operator-reviewed migration; downgrade intentionally fails closed rather than dropping audit/inventory records.
+Release0004 migration, preservation, concurrency and changed ingestion/latest semantics passed43/43 actual isolated PostgreSQL checks and22/22 browser/HTTP observations. Existing real-data databases were not migrated; a separate operator-reviewed backup/migration remains required. Historical0003 evidence is preserved. Downgrade fails closed rather than dropping audit/inventory records.
 
 Real field acceptance requires device-specific credentials, measured geometry or explicit pending state, trusted reachable backend, SD-first row/ACK verification, correct owner dashboard, reconnect/power-loss/TLS behavior and physical water-surface accuracy. None is implied by publishing this source branch.

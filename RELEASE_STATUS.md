@@ -1,49 +1,41 @@
-# Field integration release candidate — 2026-12-04
+# Field integration readiness — 4 December2026
 
-**Overall: RELEASE CANDIDATE. Field deployment and new PostgreSQL0004 validation remain BLOCKED/PENDING, not production approved.**
+**RELEASE CANDIDATE. Application0004 validation PASSED; real field/network deployment remains BLOCKED. No main merge.**
 
-| Gate | Actual status / evidence |
+Verified application source commit: `60d472dc8bec4fa2a7969c13f7b5af50f3524103`. This documentation update does not change firmware/application code.
+
+| Gate | Actual result |
 |---|---|
-| Official repository | VERIFIED `omari4336/khazzan-firmware`, push permission; dedicated release branch, no default-branch rewrite |
-| Previous team milestone | Preserve parent `542797c9d5813174b40cf9cabd7a4e5b732aaea6` (Dec1 offline milestone, itself based on validated calibration branch); existing unrelated files retained |
-| PostgreSQL recovery | Historical recovery complete, correct cluster identity, clean shutdown before the successful Phase3 session |
-| PostgreSQL0002→0003 / preservation / concurrency / RBAC | **18/18 PASS**, actual separate test database; not the existing real-data DB |
-| Browser integration, pre-RC0003 | PASS registration/Admin/setup/provision/profile/customer activation/history/logout; five synthetic rows accepted, five duplicates. No real device readings used |
-| Browser finding | Legacy latest status displayed30-minute median60%/600L with newest timestamp; RC fixes latest-query semantics. New PostgreSQL/browser run for this change **NOT_RUN** |
-| Existing management regression on RC | **51/51 PASS**, isolated SQLite only |
-| New pending geometry / import / contract / SQL checks | **47/47 PASS**, synthetic fixtures/offline SQL; no claim of real PostgreSQL0004 concurrency |
-| Migration0004 | Additive owner-bound pending inventory; PostgreSQL SQL compilation PASS, in-memory lifecycle PASS. Actual PostgreSQL migration, preservation and concurrency **NOT_RUN**; do not migrate existing records until separately validated |
-| TypeScript / Vite production build | PASS; dependencies reused locally, no dependencies committed |
-| Frontend regression | **63/63 PASS**:31 readiness,8 SSR,16 tank,8 integration |
-| Approved UI | Frozen tank/materials/branding/auth/dashboard/CSS hashes unchanged; Admin adds functional pending controls only |
-| Firmware collector build | PASS `khazzan_data_collection`; RAM50,684/327,680 bytes15.5%; Flash1,024,237/1,310,720 bytes78.1% |
-| Firmware regression | Existing calibration/echo/ACK/timing/CRC static assertions compiled; acquisition and calibration source unchanged; only delivery envelope increased to match frozen corrected maximum |
-| Calibration replay |210/210 historical rows preserved/recomputed; independent corrected MAE0.3326722222 cm; no refit/new physical tests |
-| Current RC physical upload | **NOT_RUN**, not authorized as part of automatic sprint publishing |
-| Khaled geometry | Provisional2000mm×1070mm cylinder,160mm gap,1798.404714 L; five geometry regression points PASS. Blind zone/water surface/full usable height **UNVERIFIED** |
-| Malik geometry | **PENDING_CONFIGURATION**, null dimensions, no fake percentage/volume; owner-bound pending workflow implemented; no real account/resource created |
-| Real device provisioning | **NOT_RUN**; sanitized independent UIDs/templates only, no real tokens generated |
-| API reachability from ESP32 | **BLOCKED**: actual API loopback-only; no selected/verified LAN interface or public HTTPS API |
-| End-to-end genuine water reading | **NOT_RUN**; historical offline sensor/RTC/SD capture is not proof of Wi-Fi delivery or water accuracy |
-| AI | Archived ML source supplied; scheduler/replay/model loading disabled, mock LLM/hash embeddings. No inference/training/model deserialization. Water-trained forecast/leak performance unverified |
-| Public deployment | **NOT_RUN**; no firewall change/public exposure/purchase |
+| PostgreSQL0003→0004 / preservation / constraints / concurrency / ownership / pending geometry / ingestion | **43/43 PASS**, real PostgreSQL16.16, isolated synthetic database; [assertions](verification/POSTGRESQL_0004_RESULTS.json) |
+| Authenticated browser/HTTP integration | **22/22 PASS**, actual browser/API; [observations and limitations](verification/BROWSER_0004_RESULTS.json) |
+| Latest-reading regression | PASS: latest70%,700L,700mm shown in Arabic/English, not median60% |
+| Ingestion/replay | PASS:5 accepted, repeat5 duplicates,0 rejected for valid synthetic batch; five history points persisted |
+| Source preservation |97 application files still match tested published source; approved UI unchanged |
+| Earlier software checks, not repeated |51 management +47 contract +63 frontend PASS; TypeScript/Vite build PASS |
+| Earlier firmware build, not repeated |`khazzan_data_collection` PASS; RAM50,684/327,680 bytes; Flash1,024,237/1,310,720 bytes |
+| Calibration |210 historical flat-wall samples retained; frozen+2.274955cm; independent MAE0.332672cm; no refit or new calibration tests |
+| Both physical device flashes in current sprint |**NOT_RUN**; supervised commands prepared, not executed |
+| Genuine SD-first→HTTPS→API→dashboard reading |**NOT_RUN / BLOCKED** until public HTTPS API, real provisioning and supervised field evidence |
+| Khaled |Provisional cylinder2000mm high/1070mm diameter/gap160mm;1798.404714L. Full160mm may be blind zone; empty2160mm outside calibration evidence |
+| Malik |**PENDING_CONFIGURATION**; no invented dimensions or percentage/volume; independent UID/template ready |
+| RTC/SD |Historical physical RTC/CSV row readback PASS; current-device time, battery retention, card integrity and power-loss behavior require physical verification |
+| HTTPS/Wi-Fi |CA/hostname verification and retry logic inspected; actual hosted certificate/handshake/reconnect **NOT_RUN** |
+| Existing databases |No migration/provisioning against real-data DB. Validation records are isolated; full post-run existing-database hash audit remains pending |
+| Runtime cleanup |Older windows closed before final cleanup; narrow p3/p4 SCRAM HBA rules remain at recorded hash. Resume made no HBA change. Current synthetic session intentionally bounded to1h; original PostgreSQL retained |
+| AI |Scheduler/replay/model loading disabled; mock LLM/hash embeddings; no inference/training or validated field predictions |
 
-## RC changes and residual risks
+## Browser evidence boundary
 
-- Shared engineering envelope0–6022.74955mm, not a new physical calibration range. Geometry-invalid readings rejected rather than silently clamped. Pure converter now refuses invalid geometry. API endpoint/auth/payload/CSV V2 unchanged.
-- Admin pending inventory migration0004 allows no geometry without inventing dimensions. Pending activation fails closed; explicit same-owner geometry binding, code reissue and secure one-time activation preserved. Existing0003 authenticated concurrency proof does not cover new0004 schema until tested.
-- Latest status now means newest stored timestamp, no temporal smoothing. Existing raw/hourly history aggregation is preserved.
-- Models default disabled; original experimental model loaders/source remain for review. No model artifacts shipped.
-- Legacy pytest destructive fixtures now require an explicit disposable-only database name/opt-in. They were **not** run; use focused safe scripts by default.
-- CSV importer is dry-run first, validated HTTPS only/no redirects, SHA-checked, explicit ownership/time window, no second correction. Actual import **NOT_RUN**.
-- Existing timestamp deduplication preserves records but does not verify conflicting payload equality. Never map different source events onto the same device/timestamp; harden conflict reporting before bulk real-data imports.
-- HTTP LAN fallback remains explicitly off. TLS/reconnect/SD power-loss endurance, queue blocked-row recovery and electrical/solar reliability need physical tests. Raw/status/echo are retained in CSV but not persisted by current ingestion schema; sensor-health inference is unavailable.
-- No guarantee of full-range sensor support: tested flat-wall references only30–100cm. Khaled160mm full point and2160mm empty point are unverified. UI geometry percentages are mathematical, not field calibration proof.
+Registration, Admin provisioning/pending display, measured-geometry binding, profile, customer activation, owner dashboard/history, role-denied Admin page and protected logout were observed. Browser tools mask one-time secrets: one UI-provisioned device remains configured/unactivated; a separate private API-provisioned synthetic companion was bound/activated in the browser and used for ingestion. Do not claim a single UI token was extracted. No real device credentials were generated.
 
-## Next executable action
+## Deployment blockers and next actions
 
-Review release diff, then operator-run a **new isolated PostgreSQL0004 validation** using the private existing cluster credentials; preserve real database and all existing Phase3 evidence. Verify the changed latest status/geometry rejection in the actual browser before switching any real device to this RC. After that, choose/approve reachable HTTPS/LAN access, provision two real identities and configure each SD card privately. Keep Malik pending until measured. Require actual SD row→ACK→matching owner dashboard evidence for the first real water reading.
+1. Provide a persistent **public HTTPS API** reachable from different device networks, with trusted chain/hostname and private PostgreSQL access. GitHub/Vercel frontend alone does not host ingestion. No public backend deployed and no firewall changed.
+2. Provision independent real owner/device identities, confirm Khaled geometry/blind zone and measure Malik geometry (or retain pending configuration). Never use synthetic accounts/tokens on physical devices.
+3. Back up existing SD contents; privately fill per-device network JSON and trusted CA. Preserve original CSV/route/cursor files; unbound historical CSV requires explicit reviewed import.
+4. Follow [supervised flashing](docs/SUPERVISED_FLASHING.md) only after per-board USB-only/power/port approval. No auto-flash or RTC adjustment.
+5. Capture actual valid echo+RTC+SD row/readback, verified HTTPS ACK and exact matching owner dashboard record. Then test offline/reconnect, power loss, card-full conditions and water-surface accuracy separately.
 
-## Rollback
+Firmware limitations:2–600cm is an engineering plausibility envelope, not verified Y3.0 range. Calibration only tested flat walls30–100cm; water surfaces,160mm blind zone and solar reliability unverified. Geometry-rejected/API401 rows retain queue progress and may block that file pending resolution. Timestamp dedup prevents inserts but does not compare conflicting duplicate payload equality. Repeated retries use bounded backoff, not a finite total-attempt cap. See [firmware audit](docs/FIRMWARE_PREDEPLOY_AUDIT.md).
 
-All original local sources, firmware, UI checkpoint and diagnostic evidence remain untouched. GitHub main/team branches remain unchanged. Review/checkout the preceding milestone commit to recover source. Do not automatically downgrade0003/0004 or discard records: downgrade intentionally refuses; restore through reviewed backup/data-preserving procedure. No flash rollback is necessary because no new firmware was uploaded in this sprint.
+Rollback: original local source/evidence and main/team branches preserved; no new flash occurred. Do not automatically downgrade/delete DB records; migration downgrade intentionally fails closed.

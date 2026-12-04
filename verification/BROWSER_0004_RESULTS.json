@@ -1,0 +1,105 @@
+{
+  "commit": "60d472dc8bec4fa2a7969c13f7b5af50f3524103",
+  "scope": "ACTUAL authenticated browser and HTTP runtime; SYNTHETIC ONLY, no hardware data",
+  "pass": 22,
+  "fail": 0,
+  "results": [
+    {
+      "test": "Customer registration via browser",
+      "status": "PASS"
+    },
+    {
+      "test": "Missing readings show unknown, not zero",
+      "status": "PASS"
+    },
+    {
+      "test": "Administrator login via browser",
+      "status": "PASS"
+    },
+    {
+      "test": "Owner household creation via browser",
+      "status": "PASS"
+    },
+    {
+      "test": "Pending device provisioning via browser",
+      "status": "PASS"
+    },
+    {
+      "test": "PENDING_CONFIGURATION displayed without fake geometry",
+      "status": "PASS"
+    },
+    {
+      "test": "Synthetic tank geometry creation via browser",
+      "status": "PASS"
+    },
+    {
+      "test": "Admin binds pending geometry via browser",
+      "status": "PASS"
+    },
+    {
+      "test": "Device Profile revision via browser",
+      "status": "PASS"
+    },
+    {
+      "test": "Customer login via browser",
+      "status": "PASS"
+    },
+    {
+      "test": "Customer blocked from Admin page",
+      "status": "PASS"
+    },
+    {
+      "test": "Device activation via browser",
+      "status": "PASS"
+    },
+    {
+      "test": "Activated UID appears under correct customer",
+      "status": "PASS"
+    },
+    {
+      "test": "Five synthetic readings accepted through actual API",
+      "status": "PASS"
+    },
+    {
+      "test": "Immutable replay gives five duplicates",
+      "status": "PASS"
+    },
+    {
+      "test": "Arabic dashboard displays actual newest70 percent700L",
+      "status": "PASS"
+    },
+    {
+      "test": "English dashboard displays actual newest70 percent700L",
+      "status": "PASS"
+    },
+    {
+      "test": "History chart displays five points50 through70 percent",
+      "status": "PASS"
+    },
+    {
+      "test": "Capabilities show USB metadata and unknown unsupported telemetry",
+      "status": "PASS"
+    },
+    {
+      "test": "Alerts empty state does not fabricate events",
+      "status": "PASS"
+    },
+    {
+      "test": "Logout returns login screen",
+      "status": "PASS"
+    },
+    {
+      "test": "Protected Admin URL requires login after logout",
+      "status": "PASS"
+    }
+  ],
+  "credential_handoff_limitation": "Browser tool masks one-time secrets. First UI-provisioned synthetic device remains configured/unactivated. A separately API-provisioned private synthetic companion was geometry-bound and activated through the browser, then used for actual API ingestion. No secrets in this report.",
+  "not_claimed": [
+    "Real ESP32 ingestion",
+    "HTTPS device reachability",
+    "Water-surface accuracy",
+    "New physical hardware tests",
+    "Full existing-database post-run hash audit",
+    "Automatic browser refresh: observed data required Refresh data action"
+  ]
+}

@@ -29,7 +29,8 @@ GitHub hosts the source, **not the ingestion API**. No ESP32-reachable backend o
 - 210 historical stationary flat-wall measurements: 120 calibration (30,50,71,100 cm), 90 independent validation (40,60,90 cm). Independent corrected MAE **0.332672 cm**. [Sanitized measurements](docs/calibration/ALL_210_MEASUREMENTS.csv) are calibration evidence, never real water-consumption training data.
 - Historical physical build/upload, RTC reading, SD CSV V2 append and row readback passed. Immediate first sample, then **300 seconds**. This RC's transport-range change built successfully but **was not flashed**.
 - Actual isolated PostgreSQL16.16 verification: **18/18 PASS** for migration0002→0003, record preservation, Admin bootstrap, concurrent activation, replay/expiry and authorization.
-- Actual browser: registration, Admin setup/provisioning, customer activation, stored synthetic ingestion/history, Admin page denial and protected logout verified. Five synthetic rows accepted and replayed as five duplicates. They remain isolated from real device data.
+- **Actual PostgreSQL0004:43/43 PASS** for migration0003→0004 preservation, constraints/transaction integrity, independent-connection concurrent activation, pending geometry, authorization, ingestion/deduplication and newest-reading semantics. [Evidence](verification/POSTGRESQL_0004_RESULTS.json).
+- **Actual browser/HTTP:22/22 PASS** on the exact release source: Admin/customer login, provisioning/pending geometry/profile, activation, owner dashboard, Arabic/English history and logout protection. Five synthetic readings accepted, replayed as five duplicates; newest70%/700L displayed instead of median60%. A separate private API fixture was used because browser tooling masks one-time credentials. [Evidence](verification/BROWSER_0004_RESULTS.json). These are isolated synthetic results, **not ESP32 delivery or real water measurements**.
 - Approved responsive dashboard, animated SVG tank, authentication, charts, alerts views and capability profiles; missing measurements/telemetry are never fabricated.
 
 ## Repository layout
@@ -66,7 +67,7 @@ Create a **separate application database and restricted role** through the datab
 # Identity check only, using privately configured DATABASE_URL:
 & .venv/Scripts/python.exe tools/migrate_release.py --expected-database YOUR_DATABASE --expected-role YOUR_RESTRICTED_ROLE
 # After reviewing identity, backup and migration approval, add --apply.
-# New 0004 is prepared/offline tested; actual PostgreSQL0004 execution remains a release gate.
+# 0004 passed isolated runtime validation; migrating any real-data database still requires its own backup/approval.
 & .venv/Scripts/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
@@ -113,3 +114,7 @@ No upload is part of these commands. Preserve historical device firmware until s
 Vercel project root is `software/frontend`; build `npm run build`, output `dist`. SPA routes are included. Configure **real public HTTPS API origin** as `VITE_API_BASE_URL`, without `/api/v1`. Do not use the documentation `.example` origin, localhost, tokens or database values in a public bundle. See [deployment readiness](docs/DEPLOYMENT_READINESS.md).
 
 Khaled geometry is provisional: vertical cylinder,2000 mm assumed usable height,1070 mm internal diameter,160 mm gap,1798.404714 L. Full-water160 mm may lie in an unverified blind zone. Malik geometry remains **PENDING_CONFIGURATION**; no fake height, volume or percentage is created. Water-surface accuracy, minimum/maximum sensor range, outdoor power, condensation and solar reliability are **not validated** by the flat-wall tests or a successful build.
+
+## Supervised field handoff
+
+Both devices use the same audited `khazzan_data_collection` source, with independent SD identities/tokens. [Exact supervised instructions](docs/SUPERVISED_FLASHING.md) and [firmware audit](docs/FIRMWARE_PREDEPLOY_AUDIT.md). No new flash, physical/TLS test, backend deployment or existing-database migration was performed. Devices on different networks require a reachable public HTTPS API; current localhost runtime is not that endpoint.
