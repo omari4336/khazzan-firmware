@@ -1,41 +1,115 @@
-# Khazzan ESP32 Firmware
+# Khazzan | خزّان
 
-**v0.2.0-alpha candidate — Offline Data Collection & Sensor Calibration**
-Evidence cutoff: December 1, 2026. Research prototype; not a verified production release.
+ESP32 water-tank monitoring with durable offline acquisition, a FastAPI/PostgreSQL API and a bilingual React dashboard.
 
-ESP32-WROOM-32 + JSN-SR20-Y3.0 ultrasonic sensor + DS3231 RTC + SPI MicroSD.
+**Field integration release candidate — 4 December 2026. Not production certified.**
+This branch consolidates verified firmware and the approved `KHAZZAN_UI_V2_APPROVED` visual identity with server-enforced device ownership. See [RELEASE_STATUS.md](RELEASE_STATUS.md) for the exact verification boundary and remaining gates.
 
-## Firmware environments
+## Architecture
 
-- `esp32dev`: preserved consolidated acquisition/RTC/SD firmware, two-second sampling.
-- `khazzan_data_collection`: explicitly selected offline-first deployment firmware. First sample immediately after initialization, then every **300 seconds** by default. Local SD collection works without network configuration.
-- Historical serial, ultrasonic, RTC, SD, integration and post-solder environments remain separate.
-
-```sh
-pio run -e khazzan_data_collection
+```mermaid
+flowchart LR
+    U[JSN-SR20-Y3.0] --> E[ESP32: interrupt capture]
+    R[DS3231: Amman calendar] --> E
+    E --> S[MicroSD CSV V2: raw + corrected]
+    S --> Q[Persistent route-bound delivery queue]
+    Q -->|Wi-Fi + verified HTTPS| A[FastAPI device ingestion]
+    A --> P[(PostgreSQL: unique device + timestamp)]
+    P --> D[Arabic RTL / English LTR dashboard]
+    T[Admin: provision / profiles / activation] --> A
+    M[ML + chatbot source: experimental / disabled models] -.-> A
 ```
 
-A build/upload and one actual local sensor/RTC/SD row with readback passed on November 30. The default `esp32dev` binary was not thereby physically validated. No upload is performed by these instructions. Use the correct local port only after hardware and power review; no machine-specific ports are introduced by this update.
+GitHub hosts the source, **not the ingestion API**. No ESP32-reachable backend or public HTTPS deployment is established by this release.
 
-## Calibration and data integrity
+## Verified capabilities
 
-Validated acquisition: GPIO5 TRIG, GPIO18 ECHO through a divider; **25 us trigger, 70 ms interrupt-based observation**, without pulseIn replacement. Raw echo duration/raw distance are preserved; **+2.274955 cm** is added exactly once to valid measurements. Invalid results retain explicit statuses and blank distance fields. No smoothing, clamping or invented tank geometry.
+- ESP32 Arduino/PlatformIO acquisition: GPIO5 TRIG, GPIO18 ECHO, **25 µs pulse and 70 ms interrupt observation**.
+- Frozen calibration `corrected_cm = raw_cm + 2.274955`, once for valid echoes; invalid distances remain blank/NaN with explicit statuses.
+- 210 historical stationary flat-wall measurements: 120 calibration (30,50,71,100 cm), 90 independent validation (40,60,90 cm). Independent corrected MAE **0.332672 cm**. [Sanitized measurements](docs/calibration/ALL_210_MEASUREMENTS.csv) are calibration evidence, never real water-consumption training data.
+- Historical physical build/upload, RTC reading, SD CSV V2 append and row readback passed. Immediate first sample, then **300 seconds**. This RC's transport-range change built successfully but **was not flashed**.
+- Actual isolated PostgreSQL16.16 verification: **18/18 PASS** for migration0002→0003, record preservation, Admin bootstrap, concurrent activation, replay/expiry and authorization.
+- Actual browser: registration, Admin setup/provisioning, customer activation, stored synthetic ingestion/history, Admin page denial and protected logout verified. Five synthetic rows accepted and replayed as five duplicates. They remain isolated from real device data.
+- Approved responsive dashboard, animated SVG tank, authentication, charts, alerts views and capability profiles; missing measurements/telemetry are never fabricated.
 
-Historical flat-wall calibration: 30/50/71/100 cm; independent validation: 40/60/90 cm; 30 measurements per reference, **210 total**. Frozen-offset independent corrected MAE: **0.332672 cm**. This is positional flat-wall evidence, not full-range calibration or water-consumption training data. See [sanitized results](docs/calibration/README.md).
+## Repository layout
 
-CSV V2 stores timestamps, echo duration, raw/corrected distances and statuses. The collector creates a new file and verifies its header and each appended row by reopening/readback. RTC is never set automatically. SD is never formatted and existing data is not deleted.
+| Path | Responsibility |
+|---|---|
+| `src/`, `include/`, `platformio.ini` | Consolidated offline ESP32 production firmware |
+| `diagnostics/data_collection/` | Explicit `khazzan_data_collection` environment: SD-first Wi-Fi delivery |
+| Other `diagnostics/` environments | Preserved hardware diagnostics, independently selected |
+| `software/backend/` | FastAPI, SQLAlchemy, Alembic0001–0004, secure device management |
+| `software/frontend/` | React/TypeScript/Vite approved UI, Vercel configuration |
+| `software/ml/` | Archived experimental training/features source, not executed or validated for field use |
+| `software/docs/knowledge/` | Reviewed source knowledge text; indexing is a separate operation |
+| `deployment/` | Independent blank network templates and geometry plans |
+| `docs/` | Contract, wiring, calibration, deployment and safe import instructions |
+| `verification/` | Sanitized test outcomes and software verification evidence |
 
-## Verification limits
+## Local software setup
 
-- VERIFIED: historical calibration/validation; collector build/upload; RTC reading with OSF=0; SD writing and one captured row readback.
-- IMPLEMENTED, NOT END-TO-END VERIFIED: Wi-Fi/HTTP delivery, bounded retries and persistent cursor/route handling. Network outages/reboots/power-loss durability still need physical tests.
-- PENDING: water-surface accuracy, solar/battery reliability, long-duration deployment and full hardware-to-dashboard delivery.
-- Last captured local distance exceeded the existing backend's 5000 mm limit. No clamping or successful delivery is claimed.
+Prerequisites: PostgreSQL16 (existing verified deployment uses16.16 and loopback55432), Python3.13 (verified3.13.17), Node>=22.12 (verified26.13.1), npm and Git. No paid service is required. Do not reuse bundled environments or install into global/base Python.
 
-[Offline evidence summary](docs/OFFLINE_COLLECTION_EVIDENCE.json) records historic build memory usage and firmware hash. This release preparation does not claim a new build or physical run.
+```powershell
+cd software/backend
+py -3.13 -m venv .venv
+& .venv/Scripts/python.exe -m pip install --only-binary=:all: --require-hashes -r requirements.lock
+& .venv/Scripts/python.exe -m pip check
+```
 
-## Network configuration
+`requirements.lock` preserves the complete G1 Windows x64/Python3.13 wheel hashes. It is platform-specific; another OS/interpreter requires a separately reviewed lock, not silent pin changes.
 
-Copy the [empty example](diagnostics/data_collection/khazzan_network.example.json) to SD root as `/khazzan_network.json`, fill it privately, and use only an actually registered device identity/token. Missing configuration leaves local collection enabled. HTTPS requires a reviewed CA file; explicit trusted-LAN HTTP opt-in is unencrypted. Never commit actual configuration, tokens or CA files.
+Create a **separate application database and restricted role** through the database operator. Never run destructive legacy pytest fixtures against existing records. Do not run initdb/reset an existing cluster. PostgreSQL must remain `127.0.0.1:55432` with SCRAM. Keep `DATABASE_URL` and a securely generated `JWT_SECRET` (>=32 characters) private; use the blank backend `.env.example`. Never print or commit either. Export DATABASE_URL privately for migration/bootstrap tools (which deliberately do not load .env).
 
-See [collection guide](docs/OFFLINE_DATA_COLLECTION.md), [CSV V2](docs/CSV_SCHEMA_V2.md), [wiring](docs/wiring.md), [release notes](docs/releases/v0.2.0-alpha.md), and [contribution workflow](CONTRIBUTING.md).
+```powershell
+# Identity check only, using privately configured DATABASE_URL:
+& .venv/Scripts/python.exe tools/migrate_release.py --expected-database YOUR_DATABASE --expected-role YOUR_RESTRICTED_ROLE
+# After reviewing identity, backup and migration approval, add --apply.
+# New 0004 is prepared/offline tested; actual PostgreSQL0004 execution remains a release gate.
+& .venv/Scripts/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Scheduler/replay/model loading default off; explicitly retain `SCHEDULER_ENABLED=false`, `LIVE_REPLAY_ENABLED=false`, `MODEL_LOADING_ENABLED=false`, `LLM_PROVIDER=mock`, `EMBEDDING_PROVIDER=hashing`. No pickle/model binaries are shipped. Mock AI answers are not validated predictions or leak diagnosis. Synthetic ML evaluation is not field validation.
+
+```powershell
+cd ../frontend
+npm ci --ignore-scripts
+npm run dev
+```
+
+Dashboard: **http://127.0.0.1:5174**. API health: **http://127.0.0.1:8000/api/v1/health**; OpenAPI: `/docs`. Set CORS to the exact frontend origin. Use Ctrl+C for these foreground services; stop PostgreSQL only through its owned-instance operator procedure.
+
+Register an ordinary user first. First Admin is an explicit operator-only bootstrap, never public registration:
+
+```powershell
+& .venv/Scripts/python.exe tools/bootstrap_admin.py --email ACCOUNT_EMAIL --expected-database YOUR_DATABASE
+# Reviewed dry-run, existing ordinary account, migration0004 and no existing Admin required.
+# Add --apply only for the explicit approved first administrator.
+```
+
+See [device deployment](docs/DEVICE_DEPLOYMENT.md) for owner-bound provisioning and pending geometry.
+
+## Builds and focused checks
+
+```powershell
+# From repository root, existing official PlatformIO installation:
+python -m platformio run -e khazzan_data_collection
+# From software/frontend:
+npm run build
+node tests/readiness.mjs
+node tests/render.mjs
+node tests/tank.mjs
+node tests/tank-integration.mjs
+# From software/backend, isolated synthetic fixtures only:
+& .venv/Scripts/python.exe -I -B tools/verify_management.py
+& .venv/Scripts/python.exe -I -B tools/verify_field_contract.py
+```
+
+No upload is part of these commands. Preserve historical device firmware until supervised upload approval. Build artifacts/dependencies are excluded from Git.
+
+## Hosting and field limitations
+
+Vercel project root is `software/frontend`; build `npm run build`, output `dist`. SPA routes are included. Configure **real public HTTPS API origin** as `VITE_API_BASE_URL`, without `/api/v1`. Do not use the documentation `.example` origin, localhost, tokens or database values in a public bundle. See [deployment readiness](docs/DEPLOYMENT_READINESS.md).
+
+Khaled geometry is provisional: vertical cylinder,2000 mm assumed usable height,1070 mm internal diameter,160 mm gap,1798.404714 L. Full-water160 mm may lie in an unverified blind zone. Malik geometry remains **PENDING_CONFIGURATION**; no fake height, volume or percentage is created. Water-surface accuracy, minimum/maximum sensor range, outdoor power, condensation and solar reliability are **not validated** by the flat-wall tests or a successful build.

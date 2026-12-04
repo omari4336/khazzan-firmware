@@ -1,0 +1,37 @@
+[
+  {
+    "path": "software/frontend/src/components/WaterTank.tsx",
+    "sha256": "2427be67218bc28cae9923049a7a8ab38a8c195e9209dbba8b8e79e3a04eabd5",
+    "unchanged": true
+  },
+  {
+    "path": "software/frontend/src/components/widgets.tsx",
+    "sha256": "086beb96ecc208f9f6056e32f147b84fbfadeebc7d4c949ee88b2c5844e471d0",
+    "unchanged": true
+  },
+  {
+    "path": "software/frontend/src/components/HistoryChart.tsx",
+    "sha256": "aab22f12352f231dda364a66f8e378426a154a85d4c0da449a3a8e6ae54b5cd6",
+    "unchanged": true
+  },
+  {
+    "path": "software/frontend/src/pages/Login.tsx",
+    "sha256": "af4ff2f8ba7fe06353ff47e3b883c846bf15936c76754c8d9e5aeff51bed4775",
+    "unchanged": true
+  },
+  {
+    "path": "software/frontend/src/pages/Dashboard.tsx",
+    "sha256": "2a57d8e904ec1f40ce2e305d9242b63816d0381370e2ade3d7c2e45aa2c95510",
+    "unchanged": true
+  },
+  {
+    "path": "software/frontend/src/index.css",
+    "sha256": "de7274a8d279f55eee85dc261d9c50088438ca585d42d59e16aa7bf0993d7022",
+    "unchanged": true
+  },
+  {
+    "path": "software/frontend/public/favicon.svg",
+    "sha256": "cbf6531bfd5db5a836ce669526e8256d0226d420d000f8f7820304ab2c44a13a",
+    "unchanged": true
+  }
+]

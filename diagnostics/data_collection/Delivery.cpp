@@ -134,7 +134,7 @@ RowKind makePayload(const String& row,Job& job) {
     const float expectedRaw=static_cast<float>(echo)*config::soundSpeedCmPerUs/2.0f;
     if(std::fabs(raw-expectedRaw)>0.0001 || std::fabs((corrected-raw)-calibration::ultrasonicOffsetCm)>0.0001)return RowKind::Malformed;
     const double mm=corrected*10.0; // Frozen correction was already applied by driver. Do not add it again.
-    if(raw<2 || raw>600 || mm<0 || mm>5000)return RowKind::LocalOnly;
+    if(raw<2 || raw>600 || mm<0 || mm>6022.74955)return RowKind::LocalOnly;
     String stamp=fields[2];stamp.setCharAt(10,'T');stamp+="+03:00";
     const int length=snprintf(job.payload,sizeof(job.payload),
         "{\"device_uid\":\"%s\",\"readings\":[{\"ts\":\"%s\",\"distance_mm\":%.6f}]}",deviceUid.c_str(),stamp.c_str(),mm);

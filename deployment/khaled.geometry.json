@@ -1,0 +1,16 @@
+{
+  "device_uid": "KHAZZAN-KHALED-V1",
+  "geometry_status": "PROVISIONAL_FIELD_CONFIRMATION_REQUIRED",
+  "shape": "vertical_cylinder",
+  "height_mm": 2000,
+  "diameter_mm": 1070,
+  "sensor_gap_mm": 160,
+  "capacity_l_each": 1798.404714547477,
+  "n_tanks": 1,
+  "calibration_version": "flat-wall-offset-v1",
+  "warnings": [
+    "Usable height and uniform cross-section unconfirmed",
+    "160 mm full distance may be inside blind zone; minimum sensor range unverified",
+    "Flat-wall calibration evidence only 300-1000 mm; no water-surface validation"
+  ]
+}

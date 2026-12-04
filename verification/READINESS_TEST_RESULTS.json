@@ -1,0 +1,131 @@
+{
+  "scope": "Pure synthetic fixtures, no database or hardware",
+  "passed": 31,
+  "failed": 0,
+  "results": [
+    {
+      "name": "missing reading is waiting",
+      "status": "PASS"
+    },
+    {
+      "name": "valid reading ready",
+      "status": "PASS"
+    },
+    {
+      "name": "old reading stale",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid date",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid future",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid level",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid volume",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid percent",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid NaN",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid Infinity",
+      "status": "PASS"
+    },
+    {
+      "name": "real zero stays zero",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown battery null",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown battery undefined",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown battery 0",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown battery -1",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown battery NaN",
+      "status": "PASS"
+    },
+    {
+      "name": "unknown battery Infinity",
+      "status": "PASS"
+    },
+    {
+      "name": "voltage, no assumed percent",
+      "status": "PASS"
+    },
+    {
+      "name": "dev relative API",
+      "status": "PASS"
+    },
+    {
+      "name": "HTTPS endpoint contract",
+      "status": "PASS"
+    },
+    {
+      "name": "missing production API fails closed",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe origin 0",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe origin 1",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe origin 2",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe origin 3",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe origin 4",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe origin 5",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe origin 6",
+      "status": "PASS"
+    },
+    {
+      "name": "unsafe origin 7",
+      "status": "PASS"
+    },
+    {
+      "name": "dev loopback HTTP",
+      "status": "PASS"
+    },
+    {
+      "name": "protocol-relative path rejected",
+      "status": "PASS"
+    }
+  ]
+}

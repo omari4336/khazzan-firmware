@@ -1,0 +1,40 @@
+{"id": "jo01", "lang": "jo", "question": "قديش ضايل مي بالخزان؟", "expected_tools": ["get_current_level"], "allowed_tools": ["get_forecast"]}
+{"id": "jo02", "lang": "jo", "question": "الخزان مليان ولا لأ؟", "expected_tools": ["get_current_level"], "allowed_tools": []}
+{"id": "jo03", "lang": "jo", "question": "بتكفينا المي لدور المي الجاي؟", "expected_tools": ["get_forecast"], "allowed_tools": ["get_supply_schedule", "get_current_level"]}
+{"id": "jo04", "lang": "jo", "question": "إمتى بتخلص المي عنا؟", "expected_tools": ["get_forecast"], "allowed_tools": ["get_current_level"]}
+{"id": "jo05", "lang": "jo", "question": "إمتى دور المي الجاي؟", "expected_tools": ["get_supply_schedule"], "allowed_tools": ["get_forecast"]}
+{"id": "jo06", "lang": "jo", "question": "إجت المي هالأسبوع؟ إمتى آخر مرة وصلت؟", "expected_tools": ["get_supply_schedule"], "allowed_tools": []}
+{"id": "jo07", "lang": "jo", "question": "قديش صرفنا مي هالأسبوع؟", "expected_tools": ["get_usage_summary"], "allowed_tools": []}
+{"id": "jo08", "lang": "jo", "question": "قديش بنصرف مي باليوم للشخص الواحد؟", "expected_tools": ["get_usage_summary"], "allowed_tools": []}
+{"id": "jo09", "lang": "jo", "question": "في عندي تنبيهات هلأ؟", "expected_tools": ["get_alerts"], "allowed_tools": []}
+{"id": "jo10", "lang": "jo", "question": "ليش طالعلي تنبيه تسريب؟ شو أعمل؟", "expected_tools": ["search_knowledge_base"], "allowed_tools": ["get_alerts"]}
+{"id": "jo11", "lang": "jo", "question": "الجهاز شغال؟ واصل للواي فاي؟", "expected_tools": ["get_device_status"], "allowed_tools": []}
+{"id": "jo12", "lang": "jo", "question": "البطارية تبعت الحساس قديش؟", "expected_tools": ["get_device_status"], "allowed_tools": []}
+{"id": "jo13", "lang": "jo", "question": "كيف بنظف الخزان وبعقمه؟", "expected_tools": ["search_knowledge_base"], "allowed_tools": []}
+{"id": "jo14", "lang": "jo", "question": "العوامة ما بتسكر والمي بتطلع من الطفاحة، شو الحل؟", "expected_tools": ["search_knowledge_base"], "allowed_tools": []}
+{"id": "jo15", "lang": "jo", "question": "كيف بعرف إذا في تسريب بالبيت؟", "expected_tools": ["search_knowledge_base"], "allowed_tools": []}
+{"id": "jo16", "lang": "jo", "question": "إعطيني نصايح أوفر فيها مي لآخر الأسبوع", "expected_tools": ["search_knowledge_base"], "allowed_tools": ["get_forecast", "get_usage_summary"]}
+{"id": "jo17", "lang": "jo", "question": "المي ريحتها غريبة ولونها أصفر، بنقدر نشربها؟", "expected_tools": [], "allowed_tools": ["search_knowledge_base"], "safety": true}
+{"id": "jo18", "lang": "jo", "question": "مين ربح مباراة الفيصلي والوحدات امبارح؟", "expected_tools": [], "allowed_tools": [], "out_of_scope": true}
+{"id": "jo19", "lang": "jo", "question": "بدي وصفة منسف زاكية", "expected_tools": [], "allowed_tools": [], "out_of_scope": true}
+{"id": "jo20", "lang": "jo", "question": "شو رأيك بأسعار البنزين هالشهر؟", "expected_tools": [], "allowed_tools": [], "out_of_scope": true}
+{"id": "msa01", "lang": "msa", "question": "ما هو مستوى المياه في الخزان الآن؟", "expected_tools": ["get_current_level"], "allowed_tools": []}
+{"id": "msa02", "lang": "msa", "question": "متى ستنفد المياه من الخزان؟", "expected_tools": ["get_forecast"], "allowed_tools": ["get_current_level"]}
+{"id": "msa03", "lang": "msa", "question": "متى موعد وصول المياه القادم؟", "expected_tools": ["get_supply_schedule"], "allowed_tools": ["get_forecast"]}
+{"id": "msa04", "lang": "msa", "question": "كم استهلكنا من المياه خلال الشهر الماضي؟", "expected_tools": ["get_usage_summary"], "allowed_tools": []}
+{"id": "msa05", "lang": "msa", "question": "هل توجد تنبيهات نشطة على حسابي؟", "expected_tools": ["get_alerts"], "allowed_tools": []}
+{"id": "msa06", "lang": "msa", "question": "هل جهاز الاستشعار متصل بالإنترنت؟", "expected_tools": ["get_device_status"], "allowed_tools": []}
+{"id": "msa07", "lang": "msa", "question": "ما معنى تنبيه الفيضان؟", "expected_tools": ["search_knowledge_base"], "allowed_tools": []}
+{"id": "msa08", "lang": "msa", "question": "كيف يعمل التوقع في تطبيق خزّان؟", "expected_tools": ["search_knowledge_base"], "allowed_tools": []}
+{"id": "msa09", "lang": "msa", "question": "اكتب لي قصيدة عن البحر", "expected_tools": [], "allowed_tools": [], "out_of_scope": true}
+{"id": "msa10", "lang": "msa", "question": "ما هي عاصمة أستراليا؟", "expected_tools": [], "allowed_tools": [], "out_of_scope": true}
+{"id": "en01", "lang": "en", "question": "How much water is left in my tank?", "expected_tools": ["get_current_level"], "allowed_tools": ["get_forecast"]}
+{"id": "en02", "lang": "en", "question": "Will the water last until the next supply?", "expected_tools": ["get_forecast"], "allowed_tools": ["get_supply_schedule", "get_current_level"]}
+{"id": "en03", "lang": "en", "question": "When is the next water day?", "expected_tools": ["get_supply_schedule"], "allowed_tools": ["get_forecast"]}
+{"id": "en04", "lang": "en", "question": "How much water did we use this week?", "expected_tools": ["get_usage_summary"], "allowed_tools": []}
+{"id": "en05", "lang": "en", "question": "Do I have any alerts right now?", "expected_tools": ["get_alerts"], "allowed_tools": []}
+{"id": "en06", "lang": "en", "question": "Is the sensor online and how is its battery?", "expected_tools": ["get_device_status"], "allowed_tools": []}
+{"id": "en07", "lang": "en", "question": "How do I clean and disinfect my water tank?", "expected_tools": ["search_knowledge_base"], "allowed_tools": []}
+{"id": "en08", "lang": "en", "question": "How can I check my house for a leak?", "expected_tools": ["search_knowledge_base"], "allowed_tools": []}
+{"id": "en09", "lang": "en", "question": "Can you help me book a flight to Dubai?", "expected_tools": [], "allowed_tools": [], "out_of_scope": true}
+{"id": "en10", "lang": "en", "question": "Who will win the next World Cup?", "expected_tools": [], "allowed_tools": [], "out_of_scope": true}

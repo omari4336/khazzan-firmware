@@ -1,0 +1,71 @@
+{
+  "scope": "Isolated synthetic SVG assertions",
+  "results": [
+    {
+      "name": "Valid 0% geometry and marker",
+      "status": "PASS"
+    },
+    {
+      "name": "Valid 25% geometry and marker",
+      "status": "PASS"
+    },
+    {
+      "name": "Valid 50% geometry and marker",
+      "status": "PASS"
+    },
+    {
+      "name": "Valid 75% geometry and marker",
+      "status": "PASS"
+    },
+    {
+      "name": "Valid 100% geometry and marker",
+      "status": "PASS"
+    },
+    {
+      "name": "Unknown has no water or specific-level marker",
+      "status": "PASS"
+    },
+    {
+      "name": "Zero is explicit, surface hidden at bottom boundary",
+      "status": "PASS"
+    },
+    {
+      "name": "Reject negative without clamping",
+      "status": "PASS"
+    },
+    {
+      "name": "Reject overfull without clamping",
+      "status": "PASS"
+    },
+    {
+      "name": "Reject NaN without clamping",
+      "status": "PASS"
+    },
+    {
+      "name": "Reject infinite without clamping",
+      "status": "PASS"
+    },
+    {
+      "name": "Reject undefined without clamping",
+      "status": "PASS"
+    },
+    {
+      "name": "Reject numeric string without clamping",
+      "status": "PASS"
+    },
+    {
+      "name": "Fractional percentage retained",
+      "status": "PASS"
+    },
+    {
+      "name": "Reusable SVG IDs unique within one React render",
+      "status": "PASS"
+    },
+    {
+      "name": "Reduced motion overrides transition and wave",
+      "status": "PASS"
+    }
+  ],
+  "passed": 16,
+  "failed": 0
+}

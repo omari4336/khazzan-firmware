@@ -1,0 +1,34 @@
+[
+  {
+    "test": "Arabic unknown state without demo readings",
+    "pass": true
+  },
+  {
+    "test": "Voltage without assumed percentage",
+    "pass": true
+  },
+  {
+    "test": "Missing online field stays unknown",
+    "pass": true
+  },
+  {
+    "test": "English translated view",
+    "pass": true
+  },
+  {
+    "test": "Invalid chart values visibly reported",
+    "pass": true
+  },
+  {
+    "test": "Existing API path and bearer contract preserved (mock fetch only)",
+    "pass": true
+  },
+  {
+    "test": "401 clears local session without database writes",
+    "pass": true
+  },
+  {
+    "test": "Validation errors do not echo credential input",
+    "pass": true
+  }
+]
