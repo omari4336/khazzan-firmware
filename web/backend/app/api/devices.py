@@ -1,0 +1,45 @@
+"""Device API: the contract the ESP32 firmware follows (see docs/api.md)."""
+from __future__ import annotations
+
+from datetime import datetime
+
+from fastapi import APIRouter, Depends, Header, HTTPException, status
+from pydantic import BaseModel, Field
+from sqlalchemy.orm import Session
+
+from ..db import get_db
+from ..security import verify_device_token
+from ..services.ingest import MAX_BATCH, find_device, ingest_readings
+
+router = APIRouter(prefix="/api/v1/devices", tags=["device"])
+
+
+class ReadingIn(BaseModel):
+    ts: datetime = Field(description="When the reading was taken (ISO 8601; UTC if no offset is given)")
+    distance_mm: float | None = Field(description="Sensor face to water surface, mm (valid 0-5000)")
+    rssi: int | None = None
+    battery_mv: int | None = None
+
+
+class ReadingsBatch(BaseModel):
+    device_uid: str = Field(min_length=1, max_length=64)
+    readings: list[ReadingIn] = Field(max_length=MAX_BATCH)
+
+
+class ReadingsResult(BaseModel):
+    accepted: int
+    duplicates: int
+    rejected: int = 0
+    errors: list[dict] = []
+
+
+@router.post("/readings", response_model=ReadingsResult,
+             responses={401: {"description": "Unknown device or wrong X-Device-Token"}})
+def post_readings(batch: ReadingsBatch, x_device_token: str | None = Header(default=None),
+                  db: Session = Depends(get_db)):
+    device = find_device(db, batch.device_uid)
+    if device is None or not verify_device_token(x_device_token, device.token_hash):
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, "invalid device credentials")
+    res = ingest_readings(db, device, [r.model_dump() for r in batch.readings])
+    return ReadingsResult(accepted=res.accepted, duplicates=res.duplicates, rejected=res.rejected,
+                          errors=res.errors)

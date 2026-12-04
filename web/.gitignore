@@ -1,0 +1,27 @@
+# generated / large data: keep only the empty data/real/ folder
+data/*
+!data/real/
+data/real/*
+!data/real/.gitkeep
+
+# trained models (folder kept with .gitkeep)
+models/*
+!models/.gitkeep
+
+# results/ is committed on purpose (plots and metric tables for the report)
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+
+# web app
+.env
+node_modules/
+dist/
+*.tsbuildinfo
+
+backend/var/

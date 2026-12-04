@@ -1,0 +1,4 @@
+# Chatbot extras (Phase 5): LLM SDKs and the local multilingual embedding model.
+anthropic>=0.40
+openai>=1.50
+fastembed>=0.4

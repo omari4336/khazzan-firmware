@@ -1,0 +1,4 @@
+detector,threshold,K,val_detection_rate,val_false_alarms_per_house_week,val_median_delay_h,train_seconds
+cusum,75.0000,2,0.3750,0.9688,10.8167,117.0000
+iforest,0.4725,1,0.3942,0.9780,5.7833,37.2000
+lightgbm,0.6970,1,0.5577,0.9045,4.0333,52.9000

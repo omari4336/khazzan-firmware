@@ -1,0 +1,13 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "Khazzan (docker)",
+      "Group": "Servers",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "khazzan",
+      "Username": "khazzan",
+      "SSLMode": "prefer"
+    }
+  }
+}

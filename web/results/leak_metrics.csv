@@ -1,0 +1,7 @@
+detector,condition,threshold,K,n_leaks,n_observable,detection_rate,median_delay_h,n_alarms,n_false_alarms,false_alarms_per_house_week,hour_precision,hour_recall,hour_f1,pr_auc,hour_positive_rate,min_detectable_lph,min_detectable_mmph_bin_from,test_false_alarms_per_house_week,fa_budget_met_on_test
+cusum,ideal_wifi,75.0000,2,200,183,0.3934,8.6833,565,433,1.2038,0.1173,0.5060,0.1905,0.1939,0.0636,60.0000,,1.2038,False
+iforest,ideal_wifi,0.4725,1,200,183,0.3880,6.6667,610,478,1.3289,0.4498,0.2868,0.3503,0.3558,0.0636,45.0000,16.0000,1.3289,False
+lightgbm,ideal_wifi,0.6970,1,200,183,0.5464,6.1000,573,407,1.1315,0.5732,0.4457,0.5015,0.5043,0.0636,45.0000,8.0000,1.1315,False
+lightgbm,live_wifi,0.6970,1,200,183,0.5464,6.1000,586,420,1.1677,0.5696,0.4459,0.5002,0.5035,0.0636,,,,
+lightgbm,ideal_4g,0.6970,1,200,183,0.5464,6.3583,573,403,1.1204,0.5747,0.4501,0.5048,0.5078,0.0636,,,,
+lightgbm,live_4g,0.6970,1,200,183,0.5464,6.3583,573,403,1.1204,0.5747,0.4501,0.5048,0.5077,0.0636,,,,

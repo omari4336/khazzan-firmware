@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "khazzan-sim"
+version = "0.1.0"
+description = "Virtual rooftop water-tank data under intermittent supply, with ground-truth labels"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.24", "pandas>=2.0", "matplotlib>=3.7", "pyarrow>=14"]
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[project.scripts]
+khazzan-sim = "khazzan_sim.cli:main"
+
+[tool.setuptools]
+packages = ["khazzan_sim"]

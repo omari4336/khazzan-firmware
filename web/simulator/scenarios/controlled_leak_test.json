@@ -1,0 +1,22 @@
+{
+  "_comment": "Replays the planned real experiment: a tap opened at night at a known rate. Edit to match your own tank before testing on real data.",
+  "start": "2026-11-01T00:00:00",
+  "days": 14,
+  "seed": 7,
+  "links": ["wifi", "lte"],
+  "sensor": {"sample_interval_min": 1},
+  "household": {
+    "household_id": "my_house_leak_test",
+    "people": 5,
+    "consumption_scale": 1.0,
+    "initial_fill_frac": 0.9,
+    "tanks": {"n_tanks": 4, "capacity_l_each": 2000, "height_mm": 1300, "sensor_gap_mm": 60},
+    "supply": {"weekdays": [5], "start_hour": 6.0, "duration_h": 24.0, "inflow_lpm": 12.0, "skip_prob": 0.0},
+    "faults": [
+      {"kind": "leak", "start_min": 4440, "duration_min": 180, "rate_lph": 10.0},
+      {"kind": "leak", "start_min": 7320, "duration_min": 180, "rate_lph": 3.0},
+      {"kind": "leak", "start_min": 13080, "duration_min": 180, "rate_lph": 30.0},
+      {"kind": "float_valve", "start_min": 18720, "duration_min": 1440}
+    ]
+  }
+}

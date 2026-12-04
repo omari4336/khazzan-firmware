@@ -1,0 +1,11 @@
+data/
+models/
+results/
+**/.venv/
+**/node_modules/
+**/__pycache__/
+**/.pytest_cache/
+**/dist/
+.git/
+*.zip
+.env
