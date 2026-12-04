@@ -1,0 +1,180 @@
+{
+  "source_commit": "60d472dc8bec4fa2a7969c13f7b5af50f3524103",
+  "scope": "Actual PostgreSQL16.16 isolated synthetic database; not real device data",
+  "pass": 43,
+  "fail": 0,
+  "results": [
+    {
+      "test": "Exact published 0003 to 0004 migration",
+      "status": "PASS"
+    },
+    {
+      "test": "Pre-existing record contents and counts preserved",
+      "status": "PASS"
+    },
+    {
+      "test": "0004 effective nullable owner and tank columns",
+      "status": "PASS"
+    },
+    {
+      "test": "0004 geometry-or-owner and owner FK constraints",
+      "status": "PASS"
+    },
+    {
+      "test": "Legacy configured inventory remains intact without invented owner",
+      "status": "PASS"
+    },
+    {
+      "test": "Ownerless pending inventory fails atomically",
+      "status": "PASS"
+    },
+    {
+      "test": "Concurrent requests use independent PostgreSQL backends",
+      "status": "PASS"
+    },
+    {
+      "test": "Exactly one concurrent activation succeeds",
+      "status": "PASS"
+    },
+    {
+      "test": "No partial or duplicated ownership",
+      "status": "PASS"
+    },
+    {
+      "test": "Activation replay rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "Expired activation rejected on PostgreSQL",
+      "status": "PASS"
+    },
+    {
+      "test": "Customer admin authorization rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "Cross-account device read rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "Pending provisioning without fake geometry",
+      "status": "PASS"
+    },
+    {
+      "test": "Pending response no-store",
+      "status": "PASS"
+    },
+    {
+      "test": "Pending inventory has owner, null geometry and no secrets",
+      "status": "PASS"
+    },
+    {
+      "test": "Pending owner has no invented tank percentage/volume",
+      "status": "PASS"
+    },
+    {
+      "test": "Pending geometry activation fails closed",
+      "status": "PASS"
+    },
+    {
+      "test": "Pending rejection leaves no partial claim/device",
+      "status": "PASS"
+    },
+    {
+      "test": "Unauthorized geometry configuration rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "Foreign geometry rejected even for administrator",
+      "status": "PASS"
+    },
+    {
+      "test": "Same-owner geometry binds without rebuilding",
+      "status": "PASS"
+    },
+    {
+      "test": "Explicit code reissue private and no-store",
+      "status": "PASS"
+    },
+    {
+      "test": "Previous code rejected after reissue",
+      "status": "PASS"
+    },
+    {
+      "test": "Foreign customer cannot claim configured device",
+      "status": "PASS"
+    },
+    {
+      "test": "Configured intended owner activation succeeds",
+      "status": "PASS"
+    },
+    {
+      "test": "Claimed device cannot be rebound",
+      "status": "PASS"
+    },
+    {
+      "test": "Claimed device cannot reissue activation",
+      "status": "PASS"
+    },
+    {
+      "test": "Real PostgreSQL ingestion accepts five synthetic rows",
+      "status": "PASS"
+    },
+    {
+      "test": "Real PostgreSQL replay produces exactly five duplicates",
+      "status": "PASS"
+    },
+    {
+      "test": "Latest reading is newest70 percent, not temporal median60",
+      "status": "PASS"
+    },
+    {
+      "test": "History preserves all five actual synthetic values",
+      "status": "PASS"
+    },
+    {
+      "test": "Invalid geometry/null rejected without clamp 99",
+      "status": "PASS"
+    },
+    {
+      "test": "Invalid geometry/null rejected without clamp 1101",
+      "status": "PASS"
+    },
+    {
+      "test": "Invalid geometry/null rejected without clamp None",
+      "status": "PASS"
+    },
+    {
+      "test": "Invalid geometry/null rejected without clamp -1",
+      "status": "PASS"
+    },
+    {
+      "test": "Wrong token rejected401",
+      "status": "PASS"
+    },
+    {
+      "test": "Cross-owner status rejected404",
+      "status": "PASS"
+    },
+    {
+      "test": "Cross-owner history rejected404",
+      "status": "PASS"
+    },
+    {
+      "test": "Anonymous protected status rejected401",
+      "status": "PASS"
+    },
+    {
+      "test": "Persistence, units and no double calibration",
+      "status": "PASS"
+    },
+    {
+      "test": "Rejected/replayed requests preserve unrelated records",
+      "status": "PASS"
+    },
+    {
+      "test": "Above5000 corrected-mm contract supported without physical-range claim",
+      "status": "PASS"
+    }
+  ]
+}

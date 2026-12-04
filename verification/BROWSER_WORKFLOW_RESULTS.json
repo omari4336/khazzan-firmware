@@ -1,0 +1,21 @@
+{
+  "scope": "Actual browser against isolated synthetic PostgreSQL0003, before RC fixes",
+  "registration": "PASS",
+  "admin_login": "PASS",
+  "create_household_and_geometry": "PASS",
+  "provisioning_ui": "PASS",
+  "profile_revision": "PASS",
+  "customer_admin_page_denied": "PASS",
+  "activation": "PASS",
+  "ingestion_accepted": 5,
+  "replay_duplicates": 5,
+  "history": "PASS",
+  "alerts_empty_state": "PASS",
+  "logout_protected_route": "PASS",
+  "observed_dashboard": {
+    "fill_pct": 60,
+    "volume_l": 600
+  },
+  "known_bug": "Legacy latest_reading used 30-minute median with latest timestamp; RC removes temporal aggregation. New latest-query PostgreSQL runtime verification pending.",
+  "credential_handoff": "Browser masks secrets. Separate private local API fixture provisioned second synthetic device; activation itself completed through actual UI."
+}

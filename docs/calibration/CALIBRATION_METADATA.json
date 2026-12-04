@@ -1,0 +1,26 @@
+{
+  "offset_cm": 2.274955,
+  "calibration_references_cm": [
+    30,
+    50,
+    71,
+    100
+  ],
+  "independent_validation_references_cm": [
+    40,
+    60,
+    90
+  ],
+  "measurements_per_reference": 30,
+  "total": 210,
+  "source_type": "historical stationary flat-wall tests, not water-consumption training data",
+  "independent_corrected_mae_cm": 0.332672,
+  "coefficient_refitted_for_release": false,
+  "correction_applied_in_firmware_once_to_valid_echo": true,
+  "sanitization": [
+    "removed source directory identifiers",
+    "removed acquisition timestamps"
+  ],
+  "water_surface_accuracy_verified": false,
+  "solar_reliability_verified": false
+}

@@ -1,0 +1,9 @@
+{
+  "ssid": "",
+  "wifi_password": "",
+  "backend_base_url": "",
+  "device_uid": "KHAZZAN-MALIK-V1",
+  "device_token": "",
+  "sample_interval_ms": 300000,
+  "allow_http_lan": false
+}

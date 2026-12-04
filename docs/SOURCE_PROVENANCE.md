@@ -1,0 +1,8 @@
+# Source provenance and preservation
+
+- Backend/frontend build upon the audited provisional archive (not declared latest official team code), isolated G1 environment and approved Dec3 UI/functional work. Archived experimental `software/ml` source is provided for review only; weights/datasets/model artifacts are excluded.
+- Firmware is copied from the operator's verified working Khazzan firmware source; prior diagnostics, pins, acquisition, offset and CSV schema are preserved. Original files are not overwritten by this release staging workspace.
+- Remote parent is the existing official Dec1 offline milestone commit542797c9d5813174b40cf9cabd7a4e5b732aaea6, including its validated production consolidation parent. Dedicated release branch leaves main and teammates' feature branches unchanged.
+- New changes are confined to the release candidate: pending geometry migration/Admin workflow, explicit shared measurement envelope/geometry rejection, latest status fix, model-off default, import/migration tools, focused tests and sanitized documentation/evidence.
+- `verification/UI_FREEZE_VERIFICATION.json` records unchanged visual source hashes. `verification/RELEASE_MANIFEST.json` records normalized outgoing UTF-8 file hashes; generated binaries/dependencies/private runtime evidence are excluded.
+- Calibration rows are historical stationary flat-wall evidence, not real water consumption. Original workstation directory identifiers are removed from the new full-precision public table; all210 observations are retained. Older already-published sanitized evidence remains preserved in the parent tree.

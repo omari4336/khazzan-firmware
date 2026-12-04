@@ -1,0 +1,11 @@
+{
+  "device_uid": "KHAZZAN-MALIK-V1",
+  "geometry_status": "PENDING_CONFIGURATION",
+  "shape": "rectangular",
+  "height_mm": null,
+  "length_mm": null,
+  "width_mm": null,
+  "sensor_gap_mm": null,
+  "capacity_l_each": null,
+  "n_tanks": null
+}

@@ -1,0 +1,195 @@
+{
+  "scope": "Synthetic in-memory only; PostgreSQL0004 and field deployment NOT_RUN",
+  "passed": 47,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Owner-bound pending provisioning succeeds",
+      "status": "PASS"
+    },
+    {
+      "name": "Activation reissue is private and explicit",
+      "status": "PASS"
+    },
+    {
+      "name": "Old code invalid after reissue",
+      "status": "PASS"
+    },
+    {
+      "name": "Pending geometry cannot activate",
+      "status": "PASS"
+    },
+    {
+      "name": "Pending has no fake geometry or partial claim",
+      "status": "PASS"
+    },
+    {
+      "name": "Owner cannot assign geometry",
+      "status": "PASS"
+    },
+    {
+      "name": "Foreign owner geometry rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Admin binds measured geometry",
+      "status": "PASS"
+    },
+    {
+      "name": "Geometry cannot be silently rebound",
+      "status": "PASS"
+    },
+    {
+      "name": "Configured owner can activate",
+      "status": "PASS"
+    },
+    {
+      "name": "Activation replay rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Claimed device cannot get new activation code",
+      "status": "PASS"
+    },
+    {
+      "name": "Ownerless pending rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Conflicting owner rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing telemetry remains null",
+      "status": "PASS"
+    },
+    {
+      "name": "Khaled geometry 160mm = 100%",
+      "status": "PASS"
+    },
+    {
+      "name": "Khaled geometry 660mm = 75%",
+      "status": "PASS"
+    },
+    {
+      "name": "Khaled geometry 1160mm = 50%",
+      "status": "PASS"
+    },
+    {
+      "name": "Khaled geometry 1660mm = 25%",
+      "status": "PASS"
+    },
+    {
+      "name": "Khaled geometry 2160mm = 0%",
+      "status": "PASS"
+    },
+    {
+      "name": "Capacity independently recomputed",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid distance rejected None",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid distance rejected nan",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid distance rejected inf",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid distance rejected -1",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid distance rejected 6023.74955",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid distance rejected 6001",
+      "status": "PASS"
+    },
+    {
+      "name": "Geometry boundary not clamped 159",
+      "status": "PASS"
+    },
+    {
+      "name": "Geometry boundary not clamped 2161",
+      "status": "PASS"
+    },
+    {
+      "name": "Latest query has no temporal median",
+      "status": "PASS"
+    },
+    {
+      "name": "Latest remains actual 70 percent",
+      "status": "PASS"
+    },
+    {
+      "name": "Corrected reading above old5000 limit persists",
+      "status": "PASS"
+    },
+    {
+      "name": "Immutable replay deduplicates",
+      "status": "PASS"
+    },
+    {
+      "name": "Persisted mm units unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid geometry does not overwrite reading",
+      "status": "PASS"
+    },
+    {
+      "name": "Pure conversion refuses invalid geometry 159",
+      "status": "PASS"
+    },
+    {
+      "name": "Pure conversion refuses invalid geometry 2161",
+      "status": "PASS"
+    },
+    {
+      "name": "Pure conversion refuses invalid geometry nan",
+      "status": "PASS"
+    },
+    {
+      "name": "CSV import applies no second calibration",
+      "status": "PASS"
+    },
+    {
+      "name": "CSV timestamps explicitly Amman",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid status remains local",
+      "status": "PASS"
+    },
+    {
+      "name": "CSV fails closed duplicate",
+      "status": "PASS"
+    },
+    {
+      "name": "CSV fails closed wrong correction",
+      "status": "PASS"
+    },
+    {
+      "name": "CSV fails closed wrong header",
+      "status": "PASS"
+    },
+    {
+      "name": "Importer never redirects credential requests",
+      "status": "PASS"
+    },
+    {
+      "name": "0004 PostgreSQL SQL compiles without connection",
+      "status": "PASS"
+    },
+    {
+      "name": "Model loading disabled by default",
+      "status": "PASS"
+    }
+  ]
+}

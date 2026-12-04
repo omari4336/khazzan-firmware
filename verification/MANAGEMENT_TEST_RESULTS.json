@@ -1,0 +1,213 @@
+{
+  "scope": "Synthetic isolated in-memory SQLite; no production DB or services",
+  "pass": 51,
+  "fail": 0,
+  "results": [
+    {
+      "name": "Every admin route has server-side guard",
+      "status": "PASS"
+    },
+    {
+      "name": "Anonymous admin denied",
+      "status": "PASS"
+    },
+    {
+      "name": "Ordinary user admin denied",
+      "status": "PASS"
+    },
+    {
+      "name": "Team-only mutation delete /api/v1/households/1",
+      "status": "PASS"
+    },
+    {
+      "name": "Team-only mutation post /api/v1/households/1/tank-groups",
+      "status": "PASS"
+    },
+    {
+      "name": "Team-only mutation delete /api/v1/tank-groups/1",
+      "status": "PASS"
+    },
+    {
+      "name": "Team-only mutation post /api/v1/devices/1/token",
+      "status": "PASS"
+    },
+    {
+      "name": "Team-only mutation delete /api/v1/devices/1",
+      "status": "PASS"
+    },
+    {
+      "name": "Admin allowed",
+      "status": "PASS"
+    },
+    {
+      "name": "Admin sees household inventory",
+      "status": "PASS"
+    },
+    {
+      "name": "Ordinary account cannot create team household",
+      "status": "PASS"
+    },
+    {
+      "name": "Owner list restricted",
+      "status": "PASS"
+    },
+    {
+      "name": "Foreign owner list empty",
+      "status": "PASS"
+    },
+    {
+      "name": "Foreign existing group denied",
+      "status": "PASS"
+    },
+    {
+      "name": "Team creates household for intended owner",
+      "status": "PASS"
+    },
+    {
+      "name": "Team stores explicit geometry without defaults",
+      "status": "PASS"
+    },
+    {
+      "name": "Unknown owner refused",
+      "status": "PASS"
+    },
+    {
+      "name": "Existing device ingestion path retained",
+      "status": "PASS"
+    },
+    {
+      "name": "Ingestion still requires separate device token",
+      "status": "PASS"
+    },
+    {
+      "name": "Role from DB returned by me",
+      "status": "PASS"
+    },
+    {
+      "name": "Self promotion rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Registration role injection rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Normal provisioning denied",
+      "status": "PASS"
+    },
+    {
+      "name": "Legacy registration cannot bypass admin",
+      "status": "PASS"
+    },
+    {
+      "name": "Provision created",
+      "status": "PASS"
+    },
+    {
+      "name": "Secrets response no-store",
+      "status": "PASS"
+    },
+    {
+      "name": "Inventory never returns credential hashes or secrets",
+      "status": "PASS"
+    },
+    {
+      "name": "Duplicate UID rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Foreign owner cannot claim even with code",
+      "status": "PASS"
+    },
+    {
+      "name": "Wrong code rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Intended owner claim succeeds",
+      "status": "PASS"
+    },
+    {
+      "name": "Claim returns no device secret",
+      "status": "PASS"
+    },
+    {
+      "name": "Single use enforced",
+      "status": "PASS"
+    },
+    {
+      "name": "Device token hash copied without rotation",
+      "status": "PASS"
+    },
+    {
+      "name": "Exactly one device after replay",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing profile is null not fake battery",
+      "status": "PASS"
+    },
+    {
+      "name": "Foreign profile denied",
+      "status": "PASS"
+    },
+    {
+      "name": "User cannot write capabilities",
+      "status": "PASS"
+    },
+    {
+      "name": "Profile revision one",
+      "status": "PASS"
+    },
+    {
+      "name": "No invented battery or charging state",
+      "status": "PASS"
+    },
+    {
+      "name": "Profile append-only revision two",
+      "status": "PASS"
+    },
+    {
+      "name": "Prior profile retained",
+      "status": "PASS"
+    },
+    {
+      "name": "Owner reads latest profile",
+      "status": "PASS"
+    },
+    {
+      "name": "Admin devices grouped with real owner",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid capability metadata rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Geometry mutation restricted to team",
+      "status": "PASS"
+    },
+    {
+      "name": "Expired claim rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Persistent activation attempt limit",
+      "status": "PASS"
+    },
+    {
+      "name": "Rejected requests preserved device count",
+      "status": "PASS"
+    },
+    {
+      "name": "Audit never stores secrets",
+      "status": "PASS"
+    },
+    {
+      "name": "DB demotion invalidates existing token permissions",
+      "status": "PASS"
+    }
+  ],
+  "postgresql_migration_execution": "NOT_RUN",
+  "postgresql_concurrency": "NOT_RUN"
+}

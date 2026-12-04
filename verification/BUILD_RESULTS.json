@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-04",
+  "firmware": {
+    "environment": "khazzan_data_collection",
+    "command": "python -m platformio run -e khazzan_data_collection",
+    "status": "PASS",
+    "ram_bytes": 50684,
+    "ram_available_bytes": 327680,
+    "flash_bytes": 1024237,
+    "flash_available_bytes": 1310720,
+    "upload": "NOT_RUN",
+    "serial_monitor": "NOT_RUN",
+    "static_assertions": "Existing calibration, echo sequencing, invalid status, timing, ACK, backoff and checkpoint checks compiled",
+    "physical_capability": "NOT_ESTABLISHED_BY_BUILD"
+  },
+  "frontend": {
+    "typescript": "PASS",
+    "vite_production": "PASS",
+    "modules_transformed": 441,
+    "readiness": {"pass": 31, "fail": 0},
+    "ssr": {"pass": 8, "fail": 0},
+    "tank": {"pass": 16, "fail": 0},
+    "tank_integration": {"pass": 8, "fail": 0},
+    "dependencies": "Existing isolated verified node_modules reused through an uncommitted local junction; excluded from publication"
+  },
+  "backend": {
+    "management_sqlite": {"pass": 51, "fail": 0},
+    "field_contract_synthetic_offline": {"pass": 47, "fail": 0},
+    "postgresql_0004_runtime": "NOT_RUN",
+    "warning": "Starlette deprecation warning about existing httpx TestClient integration; checks completed successfully; dependencies not changed"
+  },
+  "historical_replay": {"measurements": 210, "refit": false, "new_physical_tests": false},
+  "limitations": ["Builds are not physical integration", "New SQL runtime and changed latest-status browser verification pending", "No real ESP32-to-backend delivery verified"]
+}

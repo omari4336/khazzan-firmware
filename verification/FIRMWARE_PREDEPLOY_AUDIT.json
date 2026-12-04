@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-04",
+  "firmware_source_commit": "60d472dc8bec4fa2a7969c13f7b5af50f3524103",
+  "environment": "khazzan_data_collection",
+  "source_files": [
+    {
+      "path": "src/UltrasonicSensor.cpp",
+      "published_git_blob_sha": "0a86338bfed7ac5657f769c2b8f32701a9fb7349",
+      "local_normalized_match": true,
+      "note": "Exact published source inspected"
+    },
+    {
+      "path": "include/UltrasonicSensor.h",
+      "published_git_blob_sha": "ddbb8d991252529a324675622ea81133d2aeae28",
+      "local_normalized_match": true,
+      "note": "Exact published source inspected"
+    },
+    {
+      "path": "include/Calibration.h",
+      "published_git_blob_sha": "3670aedf457bf32bf0b80eeab847e5df33300f91",
+      "local_normalized_match": true,
+      "note": "Exact published source inspected"
+    },
+    {
+      "path": "include/config.h",
+      "published_git_blob_sha": "dafb7a9f07f8cb201d2cfafc7b208a93e279693b",
+      "local_normalized_match": true,
+      "note": "Exact published source inspected"
+    },
+    {
+      "path": "include/EchoCapture.h",
+      "published_git_blob_sha": "bc137e31e9c4340b165be3ef02e526a45efaa1ae",
+      "local_normalized_match": false,
+      "note": "Published parent preserved for platformio.ini and EchoCapture.h; local port/whitespace differences not published"
+    },
+    {
+      "path": "platformio.ini",
+      "published_git_blob_sha": "cab463c5f506719631cdf3b96e4ba643ec8bc913",
+      "local_normalized_match": false,
+      "note": "Published parent preserved for platformio.ini and EchoCapture.h; local port/whitespace differences not published"
+    },
+    {
+      "path": "diagnostics/select_data_collection.py",
+      "published_git_blob_sha": "677a4a23f37eb98fd3896f1ff3d7cadd87d85ca1",
+      "local_normalized_match": true,
+      "note": "Exact published source inspected"
+    },
+    {
+      "path": "diagnostics/data_collection/main.cpp",
+      "published_git_blob_sha": "4dc3c84824280f20074503217d8543d10eee870a",
+      "local_normalized_match": true,
+      "note": "Exact published source inspected"
+    },
+    {
+      "path": "diagnostics/data_collection/Delivery.cpp",
+      "published_git_blob_sha": "13692460b2b6d9bad038a852fcbe502603b2a848",
+      "local_normalized_match": true,
+      "note": "Exact published source inspected"
+    },
+    {
+      "path": "diagnostics/data_collection/DeliveryPolicy.h",
+      "published_git_blob_sha": "3d37bd3d3cd3211eeeb679bd8ce62514413b8954",
+      "local_normalized_match": true,
+      "note": "Exact published source inspected"
+    },
+    {
+      "path": "diagnostics/data_collection/ultrasonic_driver.cpp",
+      "published_git_blob_sha": "8e0cfd9de97928ab5acd4f229d1a317cd155d8cd",
+      "local_normalized_match": true,
+      "note": "Exact published source inspected"
+    }
+  ],
+  "templates_independent_and_secret_empty": true,
+  "new_builds": false,
+  "new_tests": false,
+  "device_flashes": false,
+  "https_handshake": "NOT_RUN",
+  "water_surface_validation": "NOT_RUN"
+}

@@ -1,0 +1,24 @@
+{
+  "scope": "Offline replay only; not new physical tests",
+  "source_sha256": "b6ec8b32775d44eb709ec9a13af5892b89819a51c8e2cda7a8c3942490ec8da3",
+  "frozen_offset_cm": 2.274955,
+  "measurements": 210,
+  "metrics": [
+    {
+      "group": "calibration",
+      "n": 120,
+      "corrected_mae_cm": 0.2877587499999955,
+      "corrected_rmse_cm": 0.33347795615552167,
+      "corrected_bias_cm": -4.1666666863449107e-07,
+      "max_absolute_error_cm": 0.6052449999999965
+    },
+    {
+      "group": "validation",
+      "n": 90,
+      "corrected_mae_cm": 0.3326722222222173,
+      "corrected_rmse_cm": 0.3390628740653289,
+      "corrected_bias_cm": 0.10442888888888717,
+      "max_absolute_error_cm": 0.6878549999999919
+    }
+  ]
+}

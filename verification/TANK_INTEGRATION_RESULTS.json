@@ -1,0 +1,37 @@
+{
+  "scope": "Synthetic API-shaped SSR fixtures only",
+  "results": [
+    {
+      "name": "ar: valid API-shaped reading fills tank",
+      "pass": true
+    },
+    {
+      "name": "ar: missing reading stays unknown",
+      "pass": true
+    },
+    {
+      "name": "ar: invalid reading does not fill tank",
+      "pass": true
+    },
+    {
+      "name": "ar: stale reading explicitly labelled; last known fill retained",
+      "pass": true
+    },
+    {
+      "name": "en: valid API-shaped reading fills tank",
+      "pass": true
+    },
+    {
+      "name": "en: missing reading stays unknown",
+      "pass": true
+    },
+    {
+      "name": "en: invalid reading does not fill tank",
+      "pass": true
+    },
+    {
+      "name": "en: stale reading explicitly labelled; last known fill retained",
+      "pass": true
+    }
+  ]
+}

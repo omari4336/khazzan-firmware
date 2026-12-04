@@ -1,0 +1,77 @@
+{
+  "scope": "Actual isolated PostgreSQL16.16 run on 2026-12-04; before RC changes/0004",
+  "results": [
+    {
+      "test": "Fresh isolated DB migrates to 0002",
+      "status": "PASS"
+    },
+    {
+      "test": "0002 to 0003 migration",
+      "status": "PASS"
+    },
+    {
+      "test": "Pre-existing record contents and counts preserved",
+      "status": "PASS"
+    },
+    {
+      "test": "Existing users default to ordinary role",
+      "status": "PASS"
+    },
+    {
+      "test": "Role and profile uniqueness constraints present",
+      "status": "PASS"
+    },
+    {
+      "test": "Inventory/profile indexes present",
+      "status": "PASS"
+    },
+    {
+      "test": "Invalid role rolls back atomically",
+      "status": "PASS"
+    },
+    {
+      "test": "Downgrade fails closed preserving 0003 and records",
+      "status": "PASS"
+    },
+    {
+      "test": "Blocked downgrade retains every table snapshot",
+      "status": "PASS"
+    },
+    {
+      "test": "First admin bootstrap dry-run",
+      "status": "PASS"
+    },
+    {
+      "test": "Explicit isolated administrator bootstrap",
+      "status": "PASS"
+    },
+    {
+      "test": "Concurrent requests use independent PostgreSQL backends",
+      "status": "PASS"
+    },
+    {
+      "test": "Exactly one concurrent activation succeeds",
+      "status": "PASS"
+    },
+    {
+      "test": "No partial or duplicated ownership",
+      "status": "PASS"
+    },
+    {
+      "test": "Activation replay rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "Expired activation rejected on PostgreSQL",
+      "status": "PASS"
+    },
+    {
+      "test": "Customer admin authorization rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "Cross-account device read rejected",
+      "status": "PASS"
+    }
+  ]
+}
