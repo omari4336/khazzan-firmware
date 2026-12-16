@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { api, type DeviceCreated, type Device, type Household, type TankGroup } from "../api";
 import { DeviceRow, ErrorBox, Spinner } from "../components/widgets";
+import Icon from "../components/Icon";
 import { fmtNum } from "../format";
 import { useLoad } from "../hooks";
 
@@ -15,13 +16,13 @@ export default function Setup() {
       <h1 className="text-xl font-bold">{t("setup.title")}</h1>
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
+          <AddHousehold onAdded={households.reload} />
           {households.loading ? <Spinner /> : households.error ? <ErrorBox msg={households.error} retry={households.reload} /> : (
             <>
               {households.data!.length === 0 && <div className="card text-slate-600">{t("setup.noHouseholds")}</div>}
               {households.data!.map((h) => <HouseholdCard key={h.id} h={h} onToken={setToken} />)}
             </>
           )}
-          <AddHousehold onAdded={households.reload} />
         </div>
         <TankDiagram />
       </div>
@@ -65,7 +66,7 @@ function HouseholdCard({ h, onToken }: { h: Household; onToken: (d: DeviceCreate
   return (
     <section className="card space-y-3">
       <div className="flex flex-wrap items-baseline gap-2">
-        <h2 className="text-lg font-semibold">🏠 {h.name}</h2>
+        <h2 className="setup-title"><Icon name="home" size={18} />{h.name}</h2>
         <span className="text-sm text-slate-500">{h.city} · {t("setup.people")}: {h.people_count}</span>
       </div>
       {groups.data?.map((g) => <GroupBlock key={g.id} g={g} onToken={onToken} />)}
@@ -92,7 +93,7 @@ function GroupBlock({ g, onToken }: { g: TankGroup; onToken: (d: DeviceCreated) 
   const rotate = async (d: Device) => onToken(await api<DeviceCreated>(`/devices/${d.id}/token`, { method: "POST" }));
   return (
     <div className="rounded-xl border border-slate-200 p-3">
-      <div className="font-semibold">🛢️ {g.name}</div>
+      <div className="setup-title"><Icon name="tank" size={17} />{g.name}</div>
       <div className="mt-1 text-sm text-slate-600">
         {g.n_tanks} × {fmtNum(g.capacity_l_each)} {t("common.litres")} · {t("setup.diagramHeight")} {fmtNum(g.height_mm)} {t("common.mm")} · {t("setup.diagramGap")} {fmtNum(g.sensor_gap_mm)} {t("common.mm")}
       </div>
@@ -161,7 +162,7 @@ function TankDiagram() {
   return (
     <aside className="card h-fit">
       <h2 className="mb-2 font-semibold">{t("setup.diagramTitle")}</h2>
-      <svg viewBox="0 0 260 200" className="w-full" role="img" aria-label={t("setup.diagramTitle")}>
+      <svg viewBox="0 0 260 200" className="setup-diagram w-full" role="img" aria-label={t("setup.diagramTitle")}>
         {/* two connected tanks */}
         {[20, 140].map((x) => (
           <g key={x}>
@@ -204,8 +205,8 @@ function TokenDialog({ d, onClose }: { d: DeviceCreated; onClose: () => void }) 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" role="dialog" aria-modal="true">
       <div className="card w-full max-w-md space-y-3">
-        <h2 className="text-lg font-semibold">🔑 {t("setup.tokenTitle")} · <span className="font-mono" dir="ltr">{d.device_uid}</span></h2>
-        <p className="rounded-lg bg-amber-50 p-2 text-sm font-semibold text-amber-800">{t("setup.tokenOnce")}</p>
+        <h2 className="text-lg font-semibold">{t("setup.tokenTitle")} · <span className="font-mono" dir="ltr">{d.device_uid}</span></h2>
+        <p className="notice warn">{t("setup.tokenOnce")}</p>
         <div className="flex gap-2">
           <input readOnly className="input font-mono text-xs" dir="ltr" value={d.device_token} onFocus={(e) => e.target.select()} />
           <button className="btn-primary shrink-0" onClick={copy}>{copied ? t("common.copied") : t("common.copy")}</button>

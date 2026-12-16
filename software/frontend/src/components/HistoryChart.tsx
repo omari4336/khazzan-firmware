@@ -21,32 +21,37 @@ export default function HistoryChart({ points, supply, range, capacity }: {
 
   return (
     <div dir="ltr" className="history-chart">
-      {rejected>0 && <p role="alert" className="text-xs text-amber-800">{i18n.language === "ar" ? `${rejected} قيم غير قابلة للرسم؛ لم تُستبدل بتقديرات.` : `${rejected} values could not be plotted; no estimates were substituted.`}</p>}
+      {rejected>0 && <p role="alert" className="notice warn">{i18n.language === "ar" ? `${rejected} قيم غير قابلة للرسم؛ لم تُستبدل بتقديرات.` : `${rejected} values could not be plotted; no estimates were substituted.`}</p>}
       <div className="history-chart-plot"><ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={data} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
+        <AreaChart data={data} margin={{ top: 8, right: 8, left: -6, bottom: 0 }}>
           <defs>
             <linearGradient id="fillGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#0891b2" stopOpacity={0.45} />
-              <stop offset="100%" stopColor="#0891b2" stopOpacity={0.05} />
+              <stop offset="0%" style={{ stopColor: "var(--chart-line)", stopOpacity: 0.32 }} />
+              <stop offset="100%" style={{ stopColor: "var(--chart-line)", stopOpacity: 0 }} />
             </linearGradient>
           </defs>
-          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+          <CartesianGrid vertical={false} stroke="var(--chart-grid)" />
           {shaded.map((s, i) => (
-            <ReferenceArea key={i} x1={s.a} x2={s.b} fill="#22c55e" fillOpacity={0.15} ifOverflow="hidden" />
+            <ReferenceArea key={i} x1={s.a} x2={s.b} fill="var(--ok)" fillOpacity={0.12} ifOverflow="hidden" />
           ))}
           <XAxis dataKey="t" type="number" scale="time" domain={[x0, x1]} tickFormatter={(v) => fmtAxis(v, range)}
-            tick={{ fontSize: 11, fill: "#64748b" }} minTickGap={28} />
-          <YAxis domain={[0, 100]} unit="%" tick={{ fontSize: 11, fill: "#64748b" }} width={48} />
+            tick={{ fontSize: 11, fill: "var(--text-3)" }} tickLine={false} axisLine={{ stroke: "var(--chart-grid)" }} minTickGap={28} />
+          <YAxis domain={[0, 100]} unit="%" tick={{ fontSize: 11, fill: "var(--text-3)" }} tickLine={false} axisLine={false} width={50} />
           <Tooltip
+            cursor={{ stroke: "var(--chart-line)", strokeOpacity: 0.35 }}
+            contentStyle={{ background: "var(--surface-raised)", border: "1px solid var(--border-strong)", borderRadius: 12, boxShadow: "var(--shadow-lg)", padding: "8px 12px", fontSize: 12 }}
+            labelStyle={{ color: "var(--text-3)", marginBottom: 4 }}
+            itemStyle={{ color: "var(--text)", padding: 0 }}
             labelFormatter={(v) => fmtDateTime(new Date(Number(v)).toISOString())}
             formatter={(v, _n, item) => [`${fmtNum(Number(v))}% · ${fmtNum((item.payload as { l: number }).l)} ${t("common.litres")}`, t("dash.level")]}
           />
-          <Area type="linear" dataKey="pct" stroke="#12aec0" strokeWidth={3} fill="url(#fillGrad)"
-            isAnimationActive={false} dot={data.length === 1 ? { r: 4 } : false} />
+          <Area type="linear" dataKey="pct" stroke="var(--chart-line)" strokeWidth={2.25} fill="url(#fillGrad)"
+            isAnimationActive={false} dot={data.length === 1 ? { r: 4, fill: "var(--chart-line)" } : false}
+            activeDot={{ r: 5, fill: "var(--chart-line)", stroke: "var(--surface)", strokeWidth: 2 }} />
         </AreaChart>
       </ResponsiveContainer></div>
       <div className="history-chart-legend" dir="auto">
-        <span className="inline-block h-3 w-5 rounded-sm bg-green-500/20 ring-1 ring-green-500/40" />
+        <span className="legend-swatch" />
         {t("dash.supplyPeriod")} · {fmtNum(capacity)} {t("common.litres")} = 100%
       </div>
     </div>

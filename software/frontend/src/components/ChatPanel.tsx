@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { api, apiUrl, getToken } from "../api";
+import Icon from "./Icon";
 
 interface Msg { role: "user" | "assistant"; content: string; tools?: string[] }
 interface HistoryMsg { role: string; content: string; tool_calls: { name: string }[] | null }
@@ -75,45 +76,44 @@ export default function ChatPanel() {
   return (
     <>
       {!open && (
-        <button onClick={() => setOpen(true)}
-          className="chat-launcher fixed bottom-5 end-5 z-30 flex items-center gap-2 rounded-full bg-brand-700 px-5 py-3 font-semibold text-white shadow-lg hover:bg-brand-800">
-          💬 {t("chat.open")}
+        <button onClick={() => setOpen(true)} className="chat-launcher">
+          <Icon name="spark" size={18} />{t("chat.open")}
         </button>
       )}
       {open && (
-        <div role="dialog" aria-modal="true" aria-label={t("chat.title")} className="chat-panel fixed inset-0 z-40 flex flex-col bg-white sm:inset-auto sm:bottom-5 sm:end-5 sm:h-[600px] sm:max-h-[85dvh] sm:w-[400px] sm:rounded-2xl sm:shadow-2xl sm:ring-1 sm:ring-slate-200">
-          <div className="flex items-center gap-2 border-b border-slate-200 px-4 py-3">
-            <span className="text-xl">💧</span>
-            <h2 className="me-auto font-semibold">{t("chat.title")}</h2>
-            <button className="text-xs text-slate-500 hover:text-slate-800" onClick={clear}>{t("chat.clear")}</button>
-            <button className="rounded-lg px-2 py-1 text-xl leading-none text-slate-500 hover:bg-slate-100" onClick={() => setOpen(false)} aria-label={t("common.close")}>×</button>
+        <div role="dialog" aria-modal="true" aria-label={t("chat.title")} className="chat-panel">
+          <div className="chat-head">
+            <span className="chat-mark"><Icon name="drop" size={18} /></span>
+            <h2>{t("chat.title")}</h2>
+            <button className="chat-clear" onClick={clear}>{t("chat.clear")}</button>
+            <button className="icon-button" onClick={() => setOpen(false)} aria-label={t("common.close")}><Icon name="close" size={18} /></button>
           </div>
           <div className="chat-runtime-note">{i18n.language === "ar" ? "المساعد يعتمد على إعداد الخادم. تشغيل النماذج والبيانات الحقيقية غير مؤكد." : "Assistant availability depends on the server. Live model integration is not verified."}</div>
-          <div className="flex-1 space-y-3 overflow-y-auto p-4">
+          <div className="chat-body">
             {msgs.length === 0 && (
-              <div className="space-y-3 text-sm text-slate-600">
+              <div className="chat-empty">
                 <p>{t("chat.empty")}</p>
-                <div className="flex flex-wrap gap-2">
-                  {examples.map((x) => <button key={x} className="rounded-full bg-brand-50 px-3 py-1.5 text-brand-800" onClick={() => send(x)}>{x}</button>)}
+                <div className="chat-suggestions">
+                  {examples.map((x) => <button key={x} className="chat-chip" onClick={() => send(x)}>{x}</button>)}
                 </div>
               </div>
             )}
             {msgs.map((m, i) => (
-              <div key={i} className={`flex ${m.role === "user" ? "justify-start" : "justify-end"}`}>
-                <div className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm leading-relaxed whitespace-pre-wrap ${m.role === "user" ? "bg-brand-700 text-white" : "bg-slate-100 text-slate-800"}`}
+              <div key={i} className={`chat-row ${m.role}`}>
+                <div className="chat-bubble"
                   dir="auto">
                   {m.tools && m.tools.length > 0 && (
-                    <div className="mb-1 flex flex-wrap gap-1">
-                      {m.tools.map((n, k) => <span key={k} className="rounded bg-white/70 px-1.5 py-0.5 font-mono text-[10px] text-slate-500" dir="ltr">⚙ {n}</span>)}
+                    <div className="chat-tools">
+                      {m.tools.map((n, k) => <span key={k} dir="ltr">{n}</span>)}
                     </div>
                   )}
-                  {m.content || (busy && i === msgs.length - 1 ? <span className="animate-pulse text-slate-500">{t("chat.thinking")}</span> : "")}
+                  {m.content || (busy && i === msgs.length - 1 ? <span className="chat-thinking">{t("chat.thinking")}</span> : "")}
                 </div>
               </div>
             ))}
             <div ref={endRef} />
           </div>
-          <form onSubmit={submit} className="flex gap-2 border-t border-slate-200 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <form onSubmit={submit} className="chat-form">
             <input className="input" value={input} onChange={(e) => setInput(e.target.value)} placeholder={t("chat.placeholder")} dir="auto" />
             <button className="btn-primary shrink-0" disabled={busy || !input.trim()}>{t("chat.send")}</button>
           </form>

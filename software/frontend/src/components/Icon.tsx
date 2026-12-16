@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-export type IconName = "drop"|"home"|"tank"|"chart"|"bell"|"settings"|"flask"|"logout"|"wifi"|"clock"|"refresh"|"arrow"|"check"|"help"|"chip"|"battery"|"sun"|"sd"|"spark"|"close"|"menu"|"shield";
+export type IconName = "drop"|"home"|"tank"|"chart"|"bell"|"settings"|"flask"|"logout"|"wifi"|"clock"|"refresh"|"arrow"|"check"|"help"|"chip"|"battery"|"sun"|"sd"|"spark"|"close"|"menu"|"shield"|"moon";
 const paths: Record<IconName, ReactNode> = {
  drop:<><path d="M12 3C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-12Z"/><path d="M6 15q3-3 6 0t6 0"/></>,
  home:<><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-8h6v8"/></>,
@@ -21,6 +21,7 @@ const paths: Record<IconName, ReactNode> = {
  sd:<><path d="M6 2h12l3 4v16H3V6Z M7 4v5m4-5v5m4-5v5M7 15h10v4H7Z"/></>,
  spark:<><path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/></>,
  close:<path d="m6 6 12 12M6 18 18 6"/>,menu:<path d="M3 6h18M3 12h18M3 18h18"/>,
+ moon:<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>,
  shield:<><path d="m12 2 9 4v6c0 5-6 9-9 10-3-1-9-5-9-10V6Z"/><path d="m7 12 3 3 7-7"/></>,
 };
 export default function Icon({name,size=22,style,className=""}:{name:IconName;size?:number;style?:CSSProperties;className?:string}){return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className} style={style}>{paths[name]}</svg>}

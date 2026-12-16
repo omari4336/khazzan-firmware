@@ -1,29 +1,20 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import Icon from "./Icon";
-import WaterTank,{validTankPercentage} from "./WaterTank";
+import Icon,{type IconName} from "./Icon";
+import WaterGauge from "./WaterGauge";
+import {validTankPercentage} from "./WaterTank";
 import {batteryVoltage} from "../dataState";
 import type { Alert, Device } from "../api";
 import { fmtDateTime, fmtNum, fmtRelative } from "../format";
 
-/** Geometric illustration only; fill uses API data, never a default demo percentage. */
+/** Overview hero: fill uses API data only, never a default demo percentage. */
 export function TankGauge({pct,litres,capacity}:{pct:number|null;litres:number|null;capacity:number}){
- const {i18n}=useTranslation();const ar=i18n.language==="ar";const p=validTankPercentage(pct);
- return <div className="tank-visual"><div className="tank-illustration"><WaterTank percentage={p} language={i18n.language}/></div><div className="tank-value"><p>{ar?"مستوى الماء":"Water level"}</p><div className="fill-number">{p===null?"—":fmtNum(p)}{p!==null&&<span>%</span>}</div><div className="volume-chip"><Icon name="drop" size={29}/><strong>{litres!==null&&Number.isFinite(litres)?`${fmtNum(litres)} ${ar?"لتر":"L"}`:(ar?"الحجم غير متاح":"Volume unavailable")}</strong></div><p className="capacity-label">{capacity>0&&Number.isFinite(capacity)?`${ar?"من أصل":"of"} ${fmtNum(capacity)} ${ar?"لتر":"L"}`:(ar?"بانتظار إعداد الخزان":"Awaiting tank configuration")}</p></div></div>
+ const {i18n}=useTranslation();const ar=i18n.language==="ar";const p=validTankPercentage(pct);const hasLitres=litres!==null&&Number.isFinite(litres);
+ return <div className="tank-visual"><WaterGauge pct={p} caption={ar?"مستوى الماء":"Water level"}/><div className="tank-value"><p className="tank-kicker">{ar?"الماء المتوفر":"Water available"}</p><div className="volume-figure">{hasLitres?<><strong>{fmtNum(litres)}</strong><span>{ar?"لتر":"L"}</span></>:<strong className="is-muted">{ar?"الحجم غير متاح":"Volume unavailable"}</strong>}</div><p className="capacity-label">{capacity>0&&Number.isFinite(capacity)?`${ar?"من أصل":"of"} ${fmtNum(capacity)} ${ar?"لتر":"L"}`:(ar?"بانتظار إعداد الخزان":"Awaiting tank configuration")}</p>{p!==null&&<div className="capacity-bar" aria-hidden="true"><span style={{width:`${p}%`}}/></div>}</div></div>
 }
 
-const SEV_STYLE: Record<string, string> = {
-  critical: "border-red-300 bg-red-50",
-  warning: "border-amber-300 bg-amber-50",
-  info: "border-sky-300 bg-sky-50",
-};
-const SEV_BADGE: Record<string, string> = {
-  critical: "bg-red-600 text-white",
-  warning: "bg-amber-500 text-white",
-  info: "bg-sky-600 text-white",
-};
-const TYPE_ICON: Record<string, string> = {
-  low_water: "🚱", leak_suspected: "💧", overflow: "🌊", device_offline: "📡", low_battery: "🔋",
+const TYPE_ICON: Record<string, IconName> = {
+  low_water: "drop", leak_suspected: "drop", overflow: "tank", device_offline: "wifi", low_battery: "battery",
 };
 
 export function AlertItem({ alert, onResolve, groupName }: {
@@ -33,29 +24,27 @@ export function AlertItem({ alert, onResolve, groupName }: {
   const [busy, setBusy] = useState(false);
   const resolved = !!alert.resolved_at;
   return (
-    <div className={`rounded-xl border p-3 ${resolved ? "border-slate-200 bg-white opacity-75" : SEV_STYLE[alert.severity]}`}>
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="text-xl" aria-hidden>{TYPE_ICON[alert.type] ?? "⚠️"}</span>
-        <span className="font-semibold">{t(`alerts.types.${alert.type}`)}</span>
-        <span className={`rounded-full px-2 py-0.5 text-xs ${resolved ? "bg-slate-200 text-slate-600" : SEV_BADGE[alert.severity]}`}>
-          {resolved ? t("alerts.resolved") : t(`alerts.severity.${alert.severity}`)}
-        </span>
-        {groupName && <span className="text-xs text-slate-500">· {groupName}</span>}
-        <span className="ms-auto text-xs text-slate-500">{fmtDateTime(alert.created_at)}</span>
+    <article className={`alert-item sev-${alert.severity}${resolved ? " is-resolved" : ""}`}>
+      <span className="alert-icon"><Icon name={TYPE_ICON[alert.type] ?? "bell"} size={18}/></span>
+      <div className="alert-body">
+        <div className="alert-head">
+          <strong>{t(`alerts.types.${alert.type}`)}</strong>
+          <span className="badge">{resolved ? t("alerts.resolved") : t(`alerts.severity.${alert.severity}`)}</span>
+          {groupName && <span className="alert-group">{groupName}</span>}
+          <time>{fmtDateTime(alert.created_at)}</time>
+        </div>
+        <p>{i18n.language === "en" ? alert.message_en : alert.message_ar}</p>
+        {(resolved || onResolve) && <div className="alert-foot">
+          {resolved && <span>{t("alerts.resolvedAt")}: {fmtDateTime(alert.resolved_at)}</span>}
+          {!resolved && onResolve && (
+            <button className="btn-ghost btn-sm" disabled={busy}
+              onClick={async () => { setBusy(true); try { await onResolve(alert); } finally { setBusy(false); } }}>
+              <Icon name="check" size={15}/>{t("alerts.resolve")}
+            </button>
+          )}
+        </div>}
       </div>
-      <p className="mt-2 text-sm leading-relaxed text-slate-700">
-        {i18n.language === "en" ? alert.message_en : alert.message_ar}
-      </p>
-      <div className="mt-2 flex items-center gap-2">
-        {resolved && <span className="text-xs text-slate-500">{t("alerts.resolvedAt")}: {fmtDateTime(alert.resolved_at)}</span>}
-        {!resolved && onResolve && (
-          <button className="btn-ghost ms-auto px-3 py-1 text-xs" disabled={busy}
-            onClick={async () => { setBusy(true); try { await onResolve(alert); } finally { setBusy(false); } }}>
-            ✓ {t("alerts.resolve")}
-          </button>
-        )}
-      </div>
-    </div>
+    </article>
   );
 }
 
