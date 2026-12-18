@@ -1,7 +1,7 @@
 """Device API: the contract the ESP32 firmware follows (see docs/api.md)."""
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, Header, HTTPException, status
 from pydantic import BaseModel, Field
@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from ..db import get_db
 from ..models import Device
 from ..security import verify_device_token
+from ..services.rapid_drop import check_rapid_drop
 from ..services.ingest import MAX_BATCH, find_device, ingest_readings
 
 router = APIRouter(prefix="/api/v1/devices", tags=["device"])
@@ -53,6 +54,11 @@ def post_readings(batch: ReadingsBatch, x_device_token: str | None = Header(defa
         )
         db.commit()
         return ReadingsResult(accepted=0, duplicates=0, rejected=0, errors=[])
-    res = ingest_readings(db, device, [r.model_dump() for r in batch.readings])
+    # Serialize same-device batches. Persist the alert and accepted samples atomically.
+    db.refresh(device, with_for_update=True)
+    res = ingest_readings(db, device, [r.model_dump() for r in batch.readings], commit=False)
+    if res.inserted_ts:
+        check_rapid_drop(db, device, res.inserted_ts, datetime.now(timezone.utc))
+    db.commit()
     return ReadingsResult(accepted=res.accepted, duplicates=res.duplicates, rejected=res.rejected,
                           errors=res.errors)
