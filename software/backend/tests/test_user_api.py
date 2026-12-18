@@ -192,3 +192,25 @@ def test_research_endpoints(client, db):
     assert st["outages"] == 1 and st["late_readings"] == 3 and st["delivery_rate"] == pytest.approx(18 / 24, abs=0.01)
     m = client.get("/api/v1/research/model-metrics", headers=h).json()
     assert "forecast_metrics" in m["available"]
+
+
+def test_device_status_three_states(client, db, factory):
+    """online (just sent) / sleeping (within 10 min wake + 5 min grace) / offline (later, or never seen)."""
+    u, _, g, dev, _ = factory.setup(email="sleep@example.com")
+    r = client.post("/api/v1/auth/login", json={"email": "sleep@example.com", "password": "secret123"})
+    h = {"Authorization": f"Bearer {r.json()['access_token']}"}
+
+    def check(minutes_ago, want):
+        dev.last_seen_at = None if minutes_ago is None else datetime.now(timezone.utc) - timedelta(minutes=minutes_ago)
+        db.commit()
+        for row in (client.get(f"/api/v1/tank-groups/{g.id}/status", headers=h).json()["devices"][0],
+                    client.get(f"/api/v1/tank-groups/{g.id}/devices", headers=h).json()[0]):
+            assert row["status"] == want, (minutes_ago, row)
+            assert row["online"] is (want != "offline")
+            assert (row["expected_by"] is None) is (minutes_ago is None)
+
+    check(None, "offline")
+    check(1, "online")
+    check(3, "sleeping")
+    check(14, "sleeping")
+    check(16, "offline")

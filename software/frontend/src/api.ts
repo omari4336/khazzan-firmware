@@ -10,9 +10,12 @@ export interface TankGroup {
   height_mm: number; sensor_gap_mm: number; total_capacity_l: number; litres_per_mm: number;
 }
 export interface TankGroupSummary extends TankGroup { household_name: string }
+export type DeviceState = "online" | "sleeping" | "offline";
 export interface Device {
   id: number; tank_group_id: number; device_uid: string; link_type: string; firmware_version: string | null;
   last_seen_at: string | null; last_rssi: number | null; last_battery_mv: number | null; online?: boolean;
+  /** online = just sent; sleeping = deep sleep, next contact due by expected_by; offline = overdue (server rule). */
+  status?: DeviceState; expected_by?: string | null;
 }
 export interface DeviceCreated extends Device { device_token: string }
 export interface Prediction {

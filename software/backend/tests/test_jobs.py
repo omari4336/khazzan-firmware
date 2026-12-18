@@ -141,3 +141,17 @@ def test_device_offline_low_battery_and_low_water(db, factory):
     A.check_low_water(db, g, now, None)
     db.commit()
     assert db.execute(select(func.count()).select_from(Alert).where(Alert.resolved_at.is_(None))).scalar() == 0
+
+
+def test_device_offline_alert_after_15_minutes(db, factory):
+    """The offline alert uses the same 15-minute window as the offline status (10 min wake + 5 min grace)."""
+    _, _, g, d, _ = factory.setup()
+    now = datetime.now(timezone.utc)
+    ingest_readings(db, d, [{"ts": now - timedelta(minutes=14), "distance_mm": 500.0}],
+                    received_at=now - timedelta(minutes=14))
+    A.check_devices(db, g, now)
+    db.commit()
+    assert db.execute(select(Alert).where(Alert.type == "device_offline")).first() is None   # asleep, not offline
+    A.check_devices(db, g, now + timedelta(minutes=2))                                         # 16 min of silence
+    db.commit()
+    assert db.execute(select(Alert.type).where(Alert.resolved_at.is_(None))).scalars().all() == ["device_offline"]

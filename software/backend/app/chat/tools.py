@@ -45,7 +45,8 @@ TOOL_SPECS: list[dict] = [
                     "arriving now, and the estimated next supply day.",
      "parameters": {"type": "object", "properties": dict(GROUP_ARG), "required": []}},
     {"name": "get_device_status",
-     "description": "Status of the Khazzan sensor devices: online/offline, last seen, Wi-Fi signal (RSSI), "
+     "description": "Status of the Khazzan sensor devices: online (just sent), sleeping (deep sleep between "
+                    "sends, next contact due by next_contact_due_by) or offline (overdue), last seen, Wi-Fi signal (RSSI), "
                     "battery voltage.",
      "parameters": {"type": "object", "properties": dict(GROUP_ARG), "required": []}},
     {"name": "search_knowledge_base",
@@ -188,7 +189,8 @@ class Toolbox:
         now = q.utcnow()
         return {"devices": [
             {"device_uid": d.device_uid, "household": d.tank_group.household.name, "link": d.link_type,
-             "online": q.device_online(d, now), "last_seen": self._t(d.last_seen_at),
+             "status": q.device_status(d, now), "online": q.device_online(d, now),
+             "next_contact_due_by": self._t(q.device_expected_by(d)), "last_seen": self._t(d.last_seen_at),
              "minutes_since_seen": None if d.last_seen_at is None else int((now - d.last_seen_at).total_seconds() // 60),
              "wifi_rssi_dbm": d.last_rssi, "battery_mv": d.last_battery_mv,
              "battery_low": None if d.last_battery_mv is None else d.last_battery_mv < 3400} for d in devs]}

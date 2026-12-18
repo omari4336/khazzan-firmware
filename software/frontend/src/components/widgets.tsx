@@ -4,7 +4,7 @@ import Icon,{type IconName} from "./Icon";
 import WaterGauge from "./WaterGauge";
 import {validTankPercentage} from "./WaterTank";
 import {batteryVoltage} from "../dataState";
-import type { Alert, Device } from "../api";
+import type { Alert, Device, DeviceState } from "../api";
 import { fmtDateTime, fmtNum, fmtRelative } from "../format";
 
 /** Overview hero: fill uses API data only, never a default demo percentage. */
@@ -61,7 +61,15 @@ export function SignalBars({ rssi }: { rssi: number | null }) {
 
 export function BatteryBadge({mv}:{mv:number|null}){const {i18n}=useTranslation();const voltage=batteryVoltage(mv);if(voltage===null)return <span className="unknown-label">{i18n.language==="ar"?"غير متاح":"Unavailable"}</span>;return <span className="voltage-value" dir="ltr"><Icon name="battery" size={18}/>{voltage.toFixed(2)} V</span>}
 
-export function DeviceRow({d}:{d:Device}){const {i18n}=useTranslation();const ar=i18n.language==="ar";return <article className="device-row"><span className="device-avatar"><Icon name="chip" size={26}/></span><div className="device-identity"><strong dir="ltr">{d.device_uid}</strong><small>{d.firmware_version??(ar?"إصدار البرنامج غير معروف":"Firmware version not reported")}</small></div><span className={`status-pill ${d.online===true?"info":d.online===false?"warning":"neutral"}`}><span className="status-dot"/>{d.online===true?(ar?"اتصال حديث":"Recent contact"):d.online===false?(ar?"اتصال متأخر":"Contact overdue"):(ar?"الاتصال غير معروف":"Contact unknown")}</span><div className="device-field"><small>{ar?"آخر اتصال":"Last contact"}</small><span>{fmtRelative(d.last_seen_at)}</span></div><div className="device-field"><small>Wi-Fi</small><span className="signal-value"><SignalBars rssi={d.last_rssi}/>{d.last_rssi!==null&&Number.isFinite(d.last_rssi)?<b dir="ltr">{d.last_rssi} dBm</b>:(ar?"غير متاح":"Unavailable")}</span></div><div className="device-field"><small>{ar?"جهد البطارية، آخر قيمة":"Battery voltage, last value"}</small><BatteryBadge mv={d.last_battery_mv}/></div></article>}
+/** Server status, or (older API) the online flag: online / deep sleep / offline. */
+export function deviceState(d:Device):DeviceState|undefined{return d.status??(d.online===true?"online":d.online===false?"offline":undefined)}
+function DeviceStatePill({d,ar}:{d:Device;ar:boolean}){const s=deviceState(d);
+  const label=s==="online"?(ar?"متصل":"Online"):s==="sleeping"?(ar?"في وضع السكون":"Deep sleep"):s==="offline"?(ar?"غير متصل":"Offline"):(ar?"الاتصال غير معروف":"Contact unknown");
+  return <span className="device-state"><span className={`status-pill ${s==="online"?"ok":s==="sleeping"?"sleep":s==="offline"?"critical":"neutral"}`}>{s==="sleeping"?<Icon name="moon" size={12}/>:<span className="status-dot"/>}{label}</span>
+    {s==="sleeping"&&d.expected_by&&<small>{ar?"الاتصال القادم قبل":"Next contact by"} {fmtDateTime(d.expected_by,{weekday:undefined,day:undefined,month:undefined})}</small>}
+    {s==="offline"&&d.last_seen_at&&<small>{ar?"لم يتصل في الوقت المتوقع":"Missed its expected contact"}</small>}</span>}
+
+export function DeviceRow({d}:{d:Device}){const {i18n}=useTranslation();const ar=i18n.language==="ar";return <article className="device-row"><span className="device-avatar"><Icon name="chip" size={26}/></span><div className="device-identity"><strong dir="ltr">{d.device_uid}</strong><small>{d.firmware_version??(ar?"إصدار البرنامج غير معروف":"Firmware version not reported")}</small></div><DeviceStatePill d={d} ar={ar}/><div className="device-field"><small>{ar?"آخر اتصال":"Last contact"}</small><span>{fmtRelative(d.last_seen_at)}</span></div><div className="device-field"><small>Wi-Fi</small><span className="signal-value"><SignalBars rssi={d.last_rssi}/>{d.last_rssi!==null&&Number.isFinite(d.last_rssi)?<b dir="ltr">{d.last_rssi} dBm</b>:(ar?"غير متاح":"Unavailable")}</span></div><div className="device-field"><small>{ar?"جهد البطارية، آخر قيمة":"Battery voltage, last value"}</small><BatteryBadge mv={d.last_battery_mv}/></div></article>}
 
 export function Spinner() {
   const { t } = useTranslation();

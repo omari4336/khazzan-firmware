@@ -103,7 +103,7 @@ function GroupBlock({ g, onToken }: { g: TankGroup; onToken: (d: DeviceCreated) 
         {devices.data?.length === 0 && <p className="text-sm text-slate-500">{t("setup.noDevices")}</p>}
         {devices.data?.map((d) => (
           <div key={d.id} className="flex flex-wrap items-center gap-2">
-            <div className="grow"><DeviceRow d={{ ...d, online: !!d.last_seen_at && Date.now() - new Date(d.last_seen_at).getTime() < 3_600_000 }} /></div>
+            <div className="grow"><DeviceRow d={d} /></div>
             <button className="btn-ghost px-3 py-1 text-xs" onClick={() => rotate(d)}>{t("setup.newToken")}</button>
           </div>
         ))}

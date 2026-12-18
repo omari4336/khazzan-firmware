@@ -57,8 +57,7 @@ def get_status(group_id: int, user: User = Depends(get_current_user), db: Sessio
         prediction=prediction_out(q.latest_prediction(db, g.id)),
         next_supply_at=q.next_supply_estimate(db, g.id, now),
         supply_ongoing=q.supply_ongoing(db, g.id, now),
-        devices=[DeviceStatus(**DeviceOut.model_validate(d).model_dump(), online=q.device_online(d, now))
-                 for d in g.devices],
+        devices=[DeviceStatus(**DeviceOut.model_validate(d).model_dump(), **q.device_out(d, now)) for d in g.devices],
         open_alerts=[AlertOut.model_validate(a) for a in q.open_alerts(db, [g.id])],
     )
 

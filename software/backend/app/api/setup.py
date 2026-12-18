@@ -6,8 +6,9 @@ from sqlalchemy.orm import Session
 from ..db import get_db
 from ..deps import require_admin, get_current_user, owned_device, owned_group, owned_household
 from ..models import Device, Household, TankGroup, User
-from ..schemas import (DeviceCreated, DeviceIn, DeviceOut, HouseholdIn, HouseholdOut, HouseholdUpdate,
+from ..schemas import (DeviceCreated, DeviceIn, DeviceOut, DeviceStatus, HouseholdIn, HouseholdOut, HouseholdUpdate,
                        TankGroupIn, TankGroupOut, TankGroupSummary, TankGroupUpdate)
+from ..services import queries as q
 from ..security import hash_device_token, new_device_token
 
 router = APIRouter(prefix="/api/v1", tags=["setup"])
@@ -101,9 +102,11 @@ def delete_group(group_id: int, user: User = Depends(require_admin), db: Session
 
 # ----------------------------------------------------------------------------- devices
 
-@router.get("/tank-groups/{group_id}/devices", response_model=list[DeviceOut])
+@router.get("/tank-groups/{group_id}/devices", response_model=list[DeviceStatus])
 def list_devices(group_id: int, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
-    return owned_group(db, user, group_id).devices
+    now = q.utcnow()
+    return [DeviceStatus(**DeviceOut.model_validate(d).model_dump(), **q.device_out(d, now))
+            for d in owned_group(db, user, group_id).devices]
 
 
 @router.post("/tank-groups/{group_id}/devices", response_model=DeviceCreated, status_code=201,

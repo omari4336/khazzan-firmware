@@ -117,7 +117,10 @@ class DeviceOut(ORM):
 
 
 class DeviceStatus(DeviceOut):
-    online: bool
+    status: Literal["online", "sleeping", "offline"] = Field(
+        description="online = just sent; sleeping = deep sleep, next contact due by expected_by; offline = overdue")
+    online: bool = Field(description="Reachable (online or sleeping); kept for older clients.")
+    expected_by: datetime | None = Field(description="Latest time of the next contact before the device counts as offline.")
 
 
 class DeviceCreated(DeviceOut):

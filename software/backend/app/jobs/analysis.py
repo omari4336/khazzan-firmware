@@ -34,7 +34,6 @@ LOW_WATER_FRAC = 0.15
 LOW_WATER_CLEAR_FRAC = 0.20
 OVERFLOW_MIN = timedelta(hours=1)
 OVERFLOW_LOOKBACK = timedelta(hours=48)
-OFFLINE_AFTER = timedelta(minutes=60)
 LOW_BATTERY_MV = 3400
 LOW_BATTERY_CLEAR_MV = 3500
 MIN_HISTORY = timedelta(hours=6)
@@ -362,7 +361,7 @@ def check_devices(db: Session, group: TankGroup, now: datetime) -> None:
                              .order_by(Reading.received_at.desc()).limit(1)).scalar()
         if last_rx is None and d.last_seen_at is not None and d.last_seen_at <= now:
             last_rx = d.last_seen_at
-        if last_rx is not None and now - last_rx > OFFLINE_AFTER:
+        if last_rx is not None and now - last_rx > q.offline_after():  # same window as the offline status
             mins = int((now - last_rx).total_seconds() // 60)
             ensure_alert(db, group, "device_offline", "warning",
                          f"جهاز خزّان ({d.device_uid}) لم يرسل قراءات منذ {mins} دقيقة. تأكّد من الكهرباء والواي فاي.",

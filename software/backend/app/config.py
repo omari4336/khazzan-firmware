@@ -38,6 +38,11 @@ class Settings(BaseSettings):
     live_replay_interval_seconds: int = 300
     demo_replay_dir: Path = BACKEND_DIR / "var" / "demo_replay"
 
+    # device contact status (the ESP32s deep-sleep and wake about every 10 minutes to send)
+    device_awake_seconds: int = 120          # contact this recent = "online" (awake, just sent)
+    device_wake_interval_minutes: int = 10   # expected time between wakes
+    device_grace_minutes: int = 5            # later than interval + grace = "offline"
+
     # chat (Phase 5)
     llm_provider: str = "mock"            # anthropic | openai | mock
     llm_model: str = ""

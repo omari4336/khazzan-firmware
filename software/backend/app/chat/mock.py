@@ -126,7 +126,8 @@ def answer(tool: str, res: dict, lang: str) -> str:
             lines.append(s)
     elif tool == "get_device_status":
         for d in res["devices"]:
-            st = ("متصل" if d["online"] else "غير متصل") if ar else ("online" if d["online"] else "offline")
+            st = ({"online": "متصل", "sleeping": "في وضع السكون", "offline": "غير متصل"} if ar
+                  else {"online": "online", "sleeping": "in deep sleep", "offline": "offline"})[d["status"]]
             lines.append(f"{d['device_uid']} ({d['household']}): {st}, RSSI {d['wifi_rssi_dbm']} dBm, "
                          + (f"بطارية {d['battery_mv']} mV" if ar else f"battery {d['battery_mv']} mV")
                          + (" ⚠️" if d["battery_low"] else ""))

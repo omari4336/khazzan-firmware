@@ -8,9 +8,9 @@ import pandas as pd
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
+from ..config import get_settings
 from ..models import Alert, Device, Prediction, SupplyEvent, TankGroup
 
-OFFLINE_AFTER = timedelta(minutes=60)
 RAW_MAX_RANGE = timedelta(hours=24)
 WEEK = timedelta(days=7)
 
@@ -133,9 +133,43 @@ def open_alerts(db: Session, group_ids: list[int]) -> list[Alert]:
                            .order_by(Alert.created_at.desc())).scalars())
 
 
-def device_online(d: Device, now: datetime | None = None) -> bool:
+def offline_after() -> timedelta:
+    """No contact for longer than this = offline (one wake interval plus grace). Also the offline-alert window."""
+    s = get_settings()
+    return timedelta(minutes=s.device_wake_interval_minutes + s.device_grace_minutes)
+
+
+def device_status(d: Device, now: datetime | None = None) -> str:
+    """online: contact in the last couple of minutes (awake); sleeping: within one wake interval plus grace
+    (deep sleep between sends); offline: nothing for longer, or never seen. Based on last_seen_at, the last
+    authenticated contact (a batch of readings, or an empty batch from a device that woke but had none)."""
     now = now or utcnow()
-    return d.last_seen_at is not None and now - d.last_seen_at <= OFFLINE_AFTER
+    if d.last_seen_at is None:
+        return "offline"
+    s = get_settings()
+    age = now - d.last_seen_at
+    if age <= timedelta(seconds=s.device_awake_seconds):
+        return "online"
+    if age <= offline_after():
+        return "sleeping"
+    return "offline"
+
+
+def device_expected_by(d: Device) -> datetime | None:
+    """Latest time the next contact is due before the device counts as offline."""
+    return None if d.last_seen_at is None else d.last_seen_at + offline_after()
+
+
+def device_online(d: Device, now: datetime | None = None) -> bool:
+    """Reachable (awake or in deep sleep). Kept for clients that only know the old `online` field."""
+    return device_status(d, now) != "offline"
+
+
+def device_out(d: Device, now: datetime | None = None) -> dict:
+    """DeviceStatus fields for one device."""
+    now = now or utcnow()
+    status = device_status(d, now)
+    return {"status": status, "online": status != "offline", "expected_by": device_expected_by(d)}
 
 
 # ----------------------------------------------------------------------------- usage
