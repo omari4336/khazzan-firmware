@@ -5,9 +5,11 @@ from datetime import datetime
 
 from fastapi import APIRouter, Depends, Header, HTTPException, status
 from pydantic import BaseModel, Field
+from sqlalchemy import func, or_, update
 from sqlalchemy.orm import Session
 
 from ..db import get_db
+from ..models import Device
 from ..security import verify_device_token
 from ..services.ingest import MAX_BATCH, find_device, ingest_readings
 
@@ -40,6 +42,17 @@ def post_readings(batch: ReadingsBatch, x_device_token: str | None = Header(defa
     device = find_device(db, batch.device_uid)
     if device is None or not verify_device_token(x_device_token, device.token_hash):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "invalid device credentials")
+    # Authenticated empty batches signal contact only, never water level.
+    if not batch.readings:
+        db.execute(
+            update(Device)
+            .where(Device.id == device.id,
+                   or_(Device.last_seen_at.is_(None), Device.last_seen_at < func.now()))
+            .values(last_seen_at=func.now())
+            .execution_options(synchronize_session=False)
+        )
+        db.commit()
+        return ReadingsResult(accepted=0, duplicates=0, rejected=0, errors=[])
     res = ingest_readings(db, device, [r.model_dump() for r in batch.readings])
     return ReadingsResult(accepted=res.accepted, duplicates=res.duplicates, rejected=res.rejected,
                           errors=res.errors)
