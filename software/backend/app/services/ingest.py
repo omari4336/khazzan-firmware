@@ -22,6 +22,7 @@ class IngestResult:
     accepted: int = 0
     duplicates: int = 0
     rejected: int = 0
+    inserted_ts: list[datetime] = field(default_factory=list)
     errors: list = field(default_factory=list)   # [{"index": i, "reason": "..."}], first 20 only
 
 
@@ -75,20 +76,21 @@ def ingest_readings(db: Session, device: Device, items: list[dict], received_at:
         part = values[k:k + CHUNK]
         stmt = insert(Reading).values(part).on_conflict_do_nothing(index_elements=["device_id", "ts"])
         inserted = db.execute(stmt.returning(Reading.ts)).scalars().all()
+        res.inserted_ts.extend(inserted)
         res.accepted += len(inserted)
         res.duplicates += len(part) - len(inserted)
 
     # device health: last contact + signal / battery from the newest reading in this batch
     if values:
         newest = max(values, key=lambda r: r["ts"])
-        device.last_seen_at = max(device.last_seen_at or newest["received_at"],
+        device.last_seen_at = max(_as_utc(device.last_seen_at or newest["received_at"]),
                                   max(r["received_at"] for r in values))
         if newest["rssi"] is not None:
             device.last_rssi = newest["rssi"]
         if newest["battery_mv"] is not None:
             device.last_battery_mv = newest["battery_mv"]
     elif items:
-        device.last_seen_at = max(device.last_seen_at or received_default, received_default)
+        device.last_seen_at = max(_as_utc(device.last_seen_at or received_default), received_default)
     if commit:
         db.commit()
     return res

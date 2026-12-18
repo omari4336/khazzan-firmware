@@ -14,7 +14,7 @@ export function TankGauge({pct,litres,capacity}:{pct:number|null;litres:number|n
 }
 
 const TYPE_ICON: Record<string, IconName> = {
-  low_water: "drop", leak_suspected: "drop", overflow: "tank", device_offline: "wifi", low_battery: "battery",
+  rapid_drop: "drop", low_water: "drop", leak_suspected: "drop", overflow: "tank", device_offline: "wifi", low_battery: "battery",
 };
 
 export function AlertItem({ alert, onResolve, groupName }: {
