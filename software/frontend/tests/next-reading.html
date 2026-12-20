@@ -1,0 +1,30 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Khazzan · Local fixtures</title>
+<body data-theme="dark">
+<main style="max-width:1280px;margin:auto;padding:18px">
+<p>LOCAL TEST ONLY · بيانات اختبار محلية</p>
+<button class="btn-ghost" id="drop">Simulate drop</button>
+<button class="btn-ghost" id="lang">AR / EN</button>
+<div id="root"></div></main>
+<script type="module">
+import React from "react";
+import {createRoot} from "react-dom/client";
+import {MemoryRouter} from "react-router-dom";
+import {setLanguage} from "/src/i18n.ts";
+import Dashboard from "/src/pages/Dashboard.tsx";
+import "/src/index.css";
+if (!import.meta.env.DEV || location.hostname!=="127.0.0.1") throw Error("Local only");
+const group={id:1,name:"Test tank",household_name:"Test site",total_capacity_l:1000};
+const read=p=>({ts:new Date(Date.now()-(p===95?540000:0)).toISOString(),level_mm:p*10,volume_l:p*10,fill_pct:p});
+const status={household:{name:"Test site"},tank_group:group,latest:read(95),devices:[{status:"sleeping",id:1}],open_alerts:[]};
+window.fetch=async (path, opts)=>{
+ if(opts?.method!=="GET")throw Error("Read only");
+ const response=path.endsWith("/tank-groups")?[group]:path.endsWith("/status")?status:path.includes("/readings?")?{resolution:"raw",points:[]}:[];
+ return new Response(JSON.stringify(response),{headers:{"Content-Type":"application/json"}});
+};
+document.querySelector("#drop").onclick=()=>{
+ status.latest=read(57);
+ status.open_alerts=[{id:1,type:"rapid_drop",severity:"critical",message_ar:"انخفاض تجريبي من 95% إلى 57%، تحقّق من ثبات الحساس.",message_en:"Test drop from 95% to 57%. Check the sensor.",created_at:status.latest.ts}];
+};
+document.querySelector("#lang").onclick=()=>setLanguage(document.documentElement.lang==="ar"?"en":"ar");
+createRoot(document.querySelector("#root")).render(React.createElement(MemoryRouter,null,React.createElement(Dashboard)));
+</script></body></html>

@@ -10,7 +10,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .db import Base
 
-ALERT_TYPES = ("low_water", "leak_suspected", "overflow", "device_offline", "low_battery")
+ALERT_TYPES = ("low_water", "leak_suspected", "overflow", "device_offline", "low_battery", "rapid_drop")
 SEVERITIES = ("info", "warning", "critical")
 
 
@@ -128,7 +128,7 @@ class Prediction(Base):
 class Alert(Base):
     __tablename__ = "alerts"
     __table_args__ = (
-        CheckConstraint("type IN ('low_water','leak_suspected','overflow','device_offline','low_battery')",
+        CheckConstraint("type IN ('low_water','leak_suspected','overflow','device_offline','low_battery','rapid_drop')",
                         name="ck_alerts_type"),
         CheckConstraint("severity IN ('info','warning','critical')", name="ck_alerts_severity"),
         Index("ix_alerts_group_type_open", "tank_group_id", "type", "resolved_at"),

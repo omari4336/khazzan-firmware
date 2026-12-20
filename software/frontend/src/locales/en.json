@@ -88,6 +88,7 @@
     "none": "No alerts here.",
     "types": {
       "low_water": "Low water",
+      "rapid_drop": "Sudden level drop",
       "leak_suspected": "Possible leak",
       "overflow": "Overflow / float valve",
       "device_offline": "Device offline",
