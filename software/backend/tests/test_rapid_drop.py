@@ -39,7 +39,9 @@ class RapidDropTest(unittest.TestCase):
         return list(self.db.scalars(select(Alert)))
 
     def test_drop_and_duplicate(self):
-        self.send((10, 95))
+        self.send((20, 95))
+        self.send((10, 57))
+        self.assertFalse(self.alerts())  # one low reading is not enough
         self.send((0, 57))
         a, = self.alerts()
         self.assertEqual((a.type, a.severity, a.details["drop_points"]), ("rapid_drop","critical",38))
@@ -47,7 +49,7 @@ class RapidDropTest(unittest.TestCase):
         self.assertEqual(len(self.alerts()), 1)
 
     def test_exact_threshold_unsorted(self):
-        self.send((0, 50), (15, 70))
+        self.send((0, 50), (15, 70), (7, 50))
         self.assertEqual(len(self.alerts()), 1)
 
     def test_no_cross_device(self):
@@ -66,7 +68,7 @@ class RapidDropTest(unittest.TestCase):
         self.assertFalse(self.alerts())
 
     def test_no_old_replay(self):
-        self.send((120, 95), (110, 20))
+        self.send((120, 95), (110, 20), (100, 20))  # confirmed, but SD backlog
         self.assertFalse(self.alerts())
 
     def test_no_repeat_until_resolved(self):
@@ -89,6 +91,21 @@ class RapidDropTest(unittest.TestCase):
 
     def test_previous_point_delivered_after_latest(self):
         self.send((0, 57))
+        self.send((5, 57))
         self.send((10, 95))
         a, = self.alerts()
         self.assertEqual(a.details["drop_points"], 38)
+
+    def test_single_spike_then_recovery(self):
+        self.send((20, 80))
+        self.send((10, 50))
+        self.send((0, 80))
+        self.assertFalse(self.alerts())
+
+    def test_two_consecutive_low_readings(self):
+        self.send((20, 80))
+        self.send((10, 50))
+        self.assertFalse(self.alerts())
+        self.send((0, 50))
+        a, = self.alerts()
+        self.assertEqual(a.details["drop_points"], 30)
